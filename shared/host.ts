@@ -230,7 +230,8 @@ export class GameHost {
       return;
     }
     this.current = r.state;
-    this.log(`#${c.id} ${cmd.type}${cmd.type === 'reveal' ? ' ' + (cmd.index + 1) : ''} -> ${r.state.phase}`);
+    const detail = cmd.type === 'reveal' ? ` ${cmd.index + 1}` : cmd.type === 'guess' ? ` "${r.state.lastGuess?.text}" ${r.state.lastGuess?.correct ? 'certo' : 'errado'}` : '';
+    this.log(`#${c.id} ${cmd.type}${detail} -> ${r.state.phase}`);
     this.send(c, {t: 'ack', seq, ok: true});
     this.broadcast();
   }

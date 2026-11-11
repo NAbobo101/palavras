@@ -27,7 +27,9 @@ sync() {
   in_container "rm -rf shared packs test tools devhost phone/src phone/public phone/dist tv/src tv/websim native/hostserver/src native/hostserver/kepler"
   # Arquivos do git (inclusive os novos ainda não commitados) + os gerados que o build precisa.
   { git ls-files --cached --others --exclude-standard; echo tv/src/packsIndex.ts; find phone/dist -type f; } |
-    sort -u | tar cf - -T - | docker exec -i -u dev "$C" tar xf - -C "$DEST"
+    # Arquivo apagado mas ainda no índice do git fica de fora (o tar falharia nele).
+    sort -u | while IFS= read -r f; do [ -e "$f" ] && echo "$f"; done |
+    tar cf - -T - | docker exec -i -u dev "$C" tar xf - -C "$DEST"
   in_container "rm -rf tv/assets/www && mkdir -p tv/assets && cp -r phone/dist tv/assets/www"
   echo "sincronizado: $(git rev-parse --short HEAD)$(git diff --quiet HEAD -- . 2>/dev/null || echo ' + mudanças locais')"
 }

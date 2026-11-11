@@ -19,6 +19,13 @@ reveladas, mais pontos.
    - **Errou:** a vez passa e o valor cai 1. Errou com todas as palavras à mostra: ninguém pontua.
 5. Depois da última rodada, a TV mostra a classificação.
 
+**Modo "A TV confere"** (escolhido no celular, em "Quem confere o palpite"): o operador não vê a
+frase nem a resposta, então também pode jogar. Ele digita o que cada jogador respondeu e a TV diz se
+acertou. Acerta quem tiver mais da metade das palavras importantes da resposta, em qualquer ordem;
+acento, maiúscula, pontuação e artigos/preposições não contam. "Pedro Cabral" acerta "Pedro Álvares
+Cabral"; "Mar" não acerta "Mar Morto"; palavra que não está na resposta derruba o palpite (não dá
+para chutar uma lista). Regra em `shared/match.ts`. "Passar a vez" conta como erro sem palpite.
+
 Quem escanear o QR com a partida em andamento só assiste e não vê a resposta. Se o celular do
 operador cair, a TV mostra um QR no canto e o primeiro celular que entrar assume.
 

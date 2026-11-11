@@ -5,8 +5,8 @@
 import './style.css';
 import {Connection, load, save} from './net.ts';
 import type {NetState} from './net.ts';
-import {MAX_NAME, MAX_PLAYERS, MIN_PLAYERS, cleanName, ranking} from '../../shared/game.ts';
-import type {Command, PackInfo, View} from '../../shared/game.ts';
+import {MAX_GUESS, MAX_NAME, MAX_PLAYERS, MIN_PLAYERS, cleanName, ranking} from '../../shared/game.ts';
+import type {Command, Judge, PackInfo, View} from '../../shared/game.ts';
 
 const app = document.getElementById('app')!;
 
@@ -16,6 +16,7 @@ interface Draft {
   players: string[];
   packId: string;
   rounds: number; // 0 = todas
+  judge: Judge;
 }
 
 function loadDraft(): Draft {
@@ -25,9 +26,10 @@ function loadDraft(): Draft {
       players: Array.isArray(d.players) ? d.players.map(String).slice(0, MAX_PLAYERS) : [],
       packId: typeof d.packId === 'string' ? d.packId : '',
       rounds: Number(d.rounds) || 10,
+      judge: d.judge === 'typed' ? 'typed' : 'operator',
     };
   } catch {
-    return {players: [], packId: '', rounds: 10};
+    return {players: [], packId: '', rounds: 10, judge: 'operator'};
   }
 }
 
@@ -156,6 +158,18 @@ function screenLobby(s: NetState, busy: boolean) {
           </div></section>`
         : ''
     }
+    <section>
+      <h2>Quem confere o palpite</h2>
+      <div class="chips">
+        ${button('judge', 'Eu vejo a resposta', `chip${draft.judge === 'operator' ? ' on' : ''}`, {data: {j: 'operator'}})}
+        ${button('judge', 'A TV confere', `chip${draft.judge === 'typed' ? ' on' : ''}`, {data: {j: 'typed'}})}
+      </div>
+      <p class="hint">${
+        draft.judge === 'typed'
+          ? 'Você digita o palpite de cada jogador e a TV diz se acertou. Este celular não mostra a frase nem a resposta: você também pode jogar.'
+          : 'Você vê a frase inteira e a resposta, e toca Acertou ou Errou.'
+      }</p>
+    </section>
     <div class="footer">
       ${problem ? `<p class="muted">${problem}</p>` : ''}
       ${button('start', 'Começar partida', 'primary big', {disabled: !!problem || busy})}
@@ -174,6 +188,7 @@ function screenChoosing(v: View, busy: boolean) {
     .join('');
   return `<main>
     ${hud(v)}
+    ${guessBanner(v)}
     <div class="turn">Vez de <b>${name}</b></div>
     <p class="hint">Toque no número da palavra que ${name} pediu.</p>
     <div class="grid${v.words.length > 12 ? ' many' : ''}">${grid}</div>
@@ -185,7 +200,39 @@ function screenChoosing(v: View, busy: boolean) {
   </main>`;
 }
 
+/** Resultado do último palpite digitado (modo em que a TV confere). */
+function guessBanner(v: View) {
+  const g = v.lastGuess;
+  if (v.judge !== 'typed' || !g) return '';
+  const who = esc(v.players[g.player]?.name ?? '');
+  if (!g.text) return `<div class="result none">${who} passou a vez</div>`;
+  return g.correct
+    ? `<div class="result win">“${esc(g.text)}”: <b>acertou!</b></div>`
+    : `<div class="result lose">“${esc(g.text)}”: <b>errou</b> (${who})</div>`;
+}
+
+function screenGuessingTyped(v: View, busy: boolean) {
+  const name = esc(v.players[v.turn]?.name ?? '');
+  const i = v.lastRevealed ?? 0;
+  const last = v.revealed.length >= v.words.length;
+  return `<main>
+    ${hud(v)}
+    <div class="turn"><b>${name}</b> dá o palpite</div>
+    <p class="revealed">Palavra ${i + 1}: <b>${esc(v.words[i] ?? '')}</b></p>
+    ${phrase(v)}
+    <form data-form="guess" class="add guess">
+      <input id="guess" maxlength="${MAX_GUESS}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"
+        placeholder="O que ${name} respondeu?"${busy ? ' disabled' : ''}>
+      <button class="primary"${busy ? ' disabled' : ''}>Conferir</button>
+    </form>
+    <p class="hint">Vale acerto com a maior parte das palavras da resposta; acento e maiúscula não importam.</p>
+    ${last ? '<p class="hint">Era a última palavra: se errar, a rodada termina sem pontos.</p>' : ''}
+    ${button('wrong', `Passar a vez (sem palpite)`, 'secondary', {confirm: true, disabled: busy})}
+  </main>`;
+}
+
 function screenGuessing(v: View, busy: boolean) {
+  if (v.judge === 'typed') return screenGuessingTyped(v, busy);
   const name = esc(v.players[v.turn]?.name ?? '');
   const i = v.lastRevealed ?? 0;
   const last = v.revealed.length >= v.words.length;
@@ -210,6 +257,7 @@ function screenRoundEnd(v: View, busy: boolean) {
     <div class="result ${w === null ? 'none' : 'win'}">${
       w === null ? 'Ninguém pontuou' : `<b>${esc(v.players[w].name)}</b> acertou! +${pts(v.lastPoints)}`
     }</div>
+    ${v.judge === 'typed' && v.lastGuess?.text ? `<p class="hint center">Último palpite: “${esc(v.lastGuess.text)}”</p>` : ''}
     <div class="answer"><small>Resposta</small><div>${esc(v.answer ?? '')}</div></div>
     ${phrase(v)}
     ${scoreboard(v, w ?? -1)}
@@ -333,6 +381,12 @@ app.addEventListener('submit', e => {
   e.preventDefault();
   const form = (e.target as HTMLElement).dataset.form;
   if (form === 'add') addPlayer();
+  if (form === 'guess') {
+    const input = document.getElementById('guess') as HTMLInputElement | null;
+    const text = input?.value.trim() ?? '';
+    if (!text) return flash('Digite o palpite.');
+    send({type: 'guess', text});
+  }
 });
 
 app.addEventListener('click', e => {
@@ -375,13 +429,18 @@ app.addEventListener('click', e => {
       saveDraft();
       render();
       break;
+    case 'judge':
+      draft.judge = el.dataset.j === 'typed' ? 'typed' : 'operator';
+      saveDraft();
+      render();
+      break;
     case 'rounds':
       draft.rounds = Number(el.dataset.r);
       saveDraft();
       render();
       break;
     case 'start':
-      send({type: 'setup', players: draft.players, packId: draft.packId, rounds: draft.rounds || undefined});
+      send({type: 'setup', players: draft.players, packId: draft.packId, rounds: draft.rounds || undefined, judge: draft.judge});
       break;
     case 'reveal':
       send({type: 'reveal', index: i});

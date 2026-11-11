@@ -225,3 +225,47 @@ test('tema misturado: sorteio alterna os temas e a visão mostra o tema da vez',
   assert.deepEqual(r.state.deck.slice(0, 3).map(q => q.theme).sort(), themes);
   assert.equal(viewFor(run([{type: 'setup', players: ['Ana', 'Bia'], packId: 'teste'}]), 'viewer').theme, null);
 });
+
+test('modo "a TV confere": operador digita, a TV julga e o celular dele não vê nada escondido', () => {
+  const typed = (cmds: Command[]) => run([{type: 'setup', players: ['Ana', 'Bia'], packId: 'teste', judge: 'typed'}, ...cmds]);
+  let s = typed([{type: 'reveal', index: 0}]);
+  assert.equal(s.judge, 'typed');
+  const op = viewFor(s, 'operator');
+  assert.equal(op.answer, null, 'o operador não vê a resposta');
+  assert.deepEqual(op.words.filter(w => w !== null), ['um'], 'nem as palavras escondidas');
+  assert.match(err(s, {type: 'correct'}), /digite/);
+  assert.match(err(s, {type: 'guess', text: '   '}), /Digite/);
+
+  // Erro: passa a vez e fica registrado o que foi chutado.
+  s = run([{type: 'guess', text: 'números'}], s);
+  assert.equal(s.phase, 'choosing');
+  assert.equal(s.turn, 1);
+  assert.deepEqual(s.lastGuess, {player: 0, text: 'números', correct: false});
+  s = run([{type: 'reveal', index: 1}], s);
+  assert.equal(s.lastGuess, null, 'nova revelação limpa o palpite anterior');
+
+  // Acerto (sem acento, maiúscula): ganha o valor atual.
+  s = run([{type: 'guess', text: 'CONTAGEM'}], s);
+  assert.equal(s.phase, 'roundEnd');
+  assert.equal(s.roundWinner, 1);
+  assert.equal(s.players[1].score, 9);
+  assert.equal(viewFor(s, 'operator').answer, 'contagem', 'no fim da rodada a resposta aparece');
+
+  // "Passar a vez" sem palpite.
+  s = run([{type: 'nextRound'}, {type: 'reveal', index: 0}, {type: 'wrong'}], s);
+  assert.deepEqual(s.lastGuess, {player: 1, text: '', correct: false});
+
+  // No modo de sempre, guess é recusado e o operador continua vendo tudo.
+  const normal = run([{type: 'setup', players: ['Ana', 'Bia'], packId: 'teste'}, {type: 'reveal', index: 0}]);
+  assert.match(err(normal, {type: 'guess', text: 'contagem'}), /Acertou ou Errou/);
+  assert.equal(viewFor(normal, 'operator').answer, 'contagem');
+});
+
+test('modo "a TV confere": erro com todas as palavras à mostra termina sem pontos', () => {
+  let s = run([{type: 'setup', players: ['Ana', 'Bia'], packId: 'teste', judge: 'typed'}, {type: 'skip'}, {type: 'nextRound'}]);
+  assert.equal(s.words.length, 4);
+  for (let i = 0; i < 3; i++) s = run([{type: 'reveal', index: i}, {type: 'guess', text: 'nada'}], s);
+  s = run([{type: 'reveal', index: 3}, {type: 'guess', text: 'nada'}], s);
+  assert.equal(s.phase, 'roundEnd');
+  assert.equal(s.roundWinner, null);
+});

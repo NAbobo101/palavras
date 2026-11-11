@@ -30,6 +30,23 @@ export interface PackInfo {
   count: number;
 }
 
+import {guessMatches} from './match.ts';
+
+/**
+ * Quem julga o palpite.
+ * - operator: o operador vê a frase e a resposta e toca Acertou/Errou.
+ * - typed: o operador digita o palpite e a TV confere (shared/match.ts). O celular dele não vê a
+ *   frase escondida nem a resposta, então ele também pode jogar.
+ */
+export type Judge = 'operator' | 'typed';
+
+/** Último palpite digitado (modo typed). text vazio = o jogador passou a vez. */
+export interface Guess {
+  player: number;
+  text: string;
+  correct: boolean;
+}
+
 export type Phase = 'lobby' | 'choosing' | 'guessing' | 'roundEnd' | 'gameEnd';
 
 export interface Player {
@@ -58,13 +75,17 @@ export interface GameState {
   roundWinner: number | null;
   /** Pontos dados no último acerto (para a comemoração). */
   lastPoints: number;
+  judge: Judge;
+  lastGuess: Guess | null;
 }
 
 export type Command =
-  | {type: 'setup'; players: string[]; packId: string; rounds?: number}
+  | {type: 'setup'; players: string[]; packId: string; rounds?: number; judge?: Judge}
   | {type: 'reveal'; index: number}
   | {type: 'correct'}
   | {type: 'wrong'}
+  /** Modo typed: o palpite digitado pelo operador. */
+  | {type: 'guess'; text: string}
   | {type: 'skip'}
   | {type: 'nextRound'}
   | {type: 'endGame'}
@@ -84,6 +105,7 @@ export const MIN_WORDS = 3;
 /** Cabe numa grade de 5 x 5 na TV. Os temas do João têm frases de 15 a 23 palavras. */
 export const MAX_WORDS = 24;
 export const MAX_NAME = 16;
+export const MAX_GUESS = 60;
 
 export function initialState(): GameState {
   return {
@@ -101,6 +123,8 @@ export function initialState(): GameState {
     lastRevealed: null,
     roundWinner: null,
     lastPoints: 0,
+    judge: 'operator',
+    lastGuess: null,
   };
 }
 
@@ -176,11 +200,25 @@ function startRound(s: GameState, round: number, starter: number): GameState {
     lastRevealed: null,
     roundWinner: null,
     lastPoints: 0,
+    lastGuess: null,
   };
 }
 
 function endRound(s: GameState, winner: number | null, points: number): GameState {
   return {...s, phase: 'roundEnd', roundWinner: winner, lastPoints: points};
+}
+
+/** Acerto do jogador da vez: ganha o valor atual e a rodada termina. */
+function scoreTurn(s: GameState): GameState {
+  const points = currentValue(s);
+  const players = s.players.map((p, i) => (i === s.turn ? {...p, score: p.score + points} : p));
+  return endRound({...s, players}, s.turn, points);
+}
+
+/** Erro: passa a vez; com todas as palavras à mostra, a rodada termina sem pontos. */
+function missTurn(s: GameState): GameState {
+  if (s.revealed.length >= s.words.length) return endRound(s, null, 0);
+  return {...s, phase: 'choosing', turn: (s.turn + 1) % s.players.length};
 }
 
 const fail = (state: GameState, error: string): Result => ({ok: false, error, state});
@@ -207,6 +245,7 @@ export function reduce(s: GameState, cmd: Command, ctx: Ctx): Result {
         packId: pack.id,
         packName: pack.name,
         deck,
+        judge: cmd.judge === 'typed' ? 'typed' : 'operator',
       };
       return ok(startRound(base, 0, 0));
     }
@@ -216,20 +255,30 @@ export function reduce(s: GameState, cmd: Command, ctx: Ctx): Result {
       const i = cmd.index;
       if (!Number.isInteger(i) || i < 0 || i >= s.words.length) return fail(s, 'Palavra inexistente.');
       if (s.revealed.includes(i)) return fail(s, `A palavra ${i + 1} já foi revelada.`);
-      return ok({...s, phase: 'guessing', revealed: [...s.revealed, i], lastRevealed: i});
+      return ok({...s, phase: 'guessing', revealed: [...s.revealed, i], lastRevealed: i, lastGuess: null});
     }
 
     case 'correct': {
       if (s.phase !== 'guessing') return fail(s, 'Ninguém está dando palpite agora.');
-      const points = currentValue(s);
-      const players = s.players.map((p, i) => (i === s.turn ? {...p, score: p.score + points} : p));
-      return ok(endRound({...s, players}, s.turn, points));
+      if (s.judge === 'typed') return fail(s, 'Neste modo, digite o palpite: a TV confere.');
+      return ok(scoreTurn(s));
     }
 
     case 'wrong': {
+      // No modo typed, é "passar a vez" sem palpite.
       if (s.phase !== 'guessing') return fail(s, 'Ninguém está dando palpite agora.');
-      if (s.revealed.length >= s.words.length) return ok(endRound(s, null, 0));
-      return ok({...s, phase: 'choosing', turn: (s.turn + 1) % s.players.length});
+      const passed = s.judge === 'typed' ? {...s, lastGuess: {player: s.turn, text: '', correct: false}} : s;
+      return ok(missTurn(passed));
+    }
+
+    case 'guess': {
+      if (s.phase !== 'guessing') return fail(s, 'Ninguém está dando palpite agora.');
+      if (s.judge !== 'typed') return fail(s, 'Neste modo, o operador toca Acertou ou Errou.');
+      const text = (typeof cmd.text === 'string' ? cmd.text : '').replace(/\s+/g, ' ').trim().slice(0, MAX_GUESS);
+      if (!text) return fail(s, 'Digite o palpite.');
+      const correct = guessMatches(text, s.answer);
+      const judged = {...s, lastGuess: {player: s.turn, text, correct}};
+      return ok(correct ? scoreTurn(judged) : missTurn(judged));
     }
 
     case 'skip': {
@@ -281,6 +330,8 @@ export interface View {
   roundWinner: number | null;
   lastPoints: number;
   value: number;
+  judge: Judge;
+  lastGuess: Guess | null;
 }
 
 /**
@@ -289,7 +340,8 @@ export interface View {
  * descobre nada antes da hora. Perguntas futuras nunca saem.
  */
 export function viewFor(s: GameState, role: Role): View {
-  const open = role === 'operator' || s.phase === 'roundEnd' || s.phase === 'gameEnd';
+  // No modo typed o operador também joga: vê só o que a TV mostra.
+  const open = (role === 'operator' && s.judge === 'operator') || s.phase === 'roundEnd' || s.phase === 'gameEnd';
   return {
     phase: s.phase,
     players: s.players.map(p => ({...p})),
@@ -306,6 +358,8 @@ export function viewFor(s: GameState, role: Role): View {
     roundWinner: s.roundWinner,
     lastPoints: s.lastPoints,
     value: currentValue(s),
+    judge: s.judge,
+    lastGuess: s.lastGuess ? {...s.lastGuess} : null,
   };
 }
 

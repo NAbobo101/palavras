@@ -473,6 +473,23 @@ details.more button {
   background: color-mix(in srgb, var(--ok) 25%, var(--card));
 }
 
+.result.lose {
+  background: color-mix(in srgb, var(--bad) 25%, var(--card));
+}
+
+.result + .turn {
+  margin-top: 10px;
+}
+
+.hint.center {
+  text-align: center;
+}
+
+form.guess input {
+  flex: 1;
+  font-size: 20px;
+}
+
 .result.none {
   background: var(--card);
   color: var(--muted);

@@ -9,6 +9,14 @@ import {colors, PAD, SCREEN} from '../theme';
 
 const pts = (n: number) => `${n} ${n === 1 ? 'ponto' : 'pontos'}`;
 
+/** Modo em que a TV confere: o que o jogador anterior chutou (ou que ele passou). */
+function missedGuess(v: GameView): string | null {
+  const g = v.lastGuess;
+  if (!g || g.correct) return null;
+  const who = v.players[g.player]?.name ?? '';
+  return g.text ? `${who} chutou “${g.text}” e errou` : `${who} passou a vez`;
+}
+
 function useBump(key: unknown) {
   const v = useRef(new Animated.Value(1)).current;
   useEffect(() => {
@@ -100,7 +108,8 @@ export function RoundScreen({v}: {v: GameView}) {
             <Text style={styles.line1}>
               Vez de <Text style={styles.name}>{name}</Text>
             </Text>
-            <Text style={styles.line2}>
+            <Text style={styles.line2} numberOfLines={1}>
+              {missedGuess(v) ? <Text style={styles.miss}>{missedGuess(v)} · </Text> : null}
               Escolha uma palavra de 1 a {v.words.length}
               {v.revealed.length ? ` · ${v.revealed.length} revelada${v.revealed.length > 1 ? 's' : ''}` : ''}
             </Text>
@@ -153,6 +162,7 @@ const styles = StyleSheet.create({
   line1: {color: colors.text, fontSize: 34, fontWeight: 'bold', textAlign: 'center'},
   line2: {color: colors.muted, fontSize: 18, marginTop: 4},
   name: {color: colors.accent},
+  miss: {color: colors.bad},
   answer: {color: colors.accent, fontSize: 30, fontWeight: 'bold', marginTop: 4},
   answerLabel: {color: colors.muted, fontSize: 20, fontWeight: 'normal'},
   scores: {height: SCORES_H, marginTop: 12, justifyContent: 'center'},
