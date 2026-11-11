@@ -15,9 +15,51 @@ target = "1.2"
 [[needs.module]]
 id = "/com.amazon.vega.os@IVega_1_2"
 
+# Efeitos sonoros (AudioPlayer do W3C media).
+[[needs.module]]
+id = "/com.amazon.kepler.w3cmedia_2@IW3cmedia_3"
+
 [wants]
 [[wants.module]]
 id = "/com.amazon.kepler.net.net_manager@INetManager"
+
+# Rede: o app é o servidor que o celular acessa.
+[[wants.service]]
+id = "com.amazon.network.service"
+
+# --- Áudio dos efeitos (mesmos serviços que o app Jellyfin usa para tocar som) ---
+[[wants.service]]
+id = "com.amazon.media.server"
+
+[[wants.service]]
+id = "com.amazon.mediametrics.service"
+
+[[wants.service]]
+id = "com.amazon.media.playersession.service"
+
+[[wants.service]]
+id = "com.amazon.mediabuffer.service"
+
+[[wants.service]]
+id = "com.amazon.mediatransform.service"
+
+[[wants.service]]
+id = "com.amazon.gipc.uuid.*"
+
+[[wants.service]]
+id = "com.amazon.audio.stream"
+
+[[wants.service]]
+id = "com.amazon.audio.control"
+
+[[wants.service]]
+id = "com.amazon.audio.system"
+
+# O player nativo recusa http:// por política ("Invalid or insecure URI scheme" no log
+# MEDIA_PLAYERV2). Os efeitos vêm do próprio servidor do app, no loopback: libera só ele.
+# (Seção achada nas strings do vpt: NetworkTrafficPolicy -> Cleartext -> allowed-domains.)
+[network-traffic-policy.cleartext]
+allowed-domains = ["127.0.0.1", "localhost"]
 
 [components]
 [[components.interactive]]

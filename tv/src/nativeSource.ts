@@ -6,6 +6,8 @@ import type {View} from '../../shared/game.ts';
 import type {HostInfo} from '../../shared/host.ts';
 import {PACKS} from './packsIndex';
 import {say, setLogSink} from './log';
+import {playSfx, setSoundBase, warmUpSound} from './sound';
+import {sfxFor} from '../../shared/sfx.ts';
 import type {GameSource} from './source';
 
 /** Onde o pacote do app guarda a página do celular (pasta assets/www do projeto). */
@@ -51,9 +53,15 @@ export function createNativeSource(): GameSource {
         onSnapshot({...last, joinUrl: ip ? `http://${ip}:${PORT}/` : '', error});
       };
 
+      // Os efeitos vêm do próprio servidor do app (phone/dist/sfx vai junto no pacote).
+      setSoundBase(`http://127.0.0.1:${PORT}`);
+      if (!startError) warmUpSound();
+
       const unsubscribe = host.subscribe((view, info) => {
+        const sfx = sfxFor(last?.view ?? null, view);
         last = {view, info};
         emit();
+        if (sfx) void playSfx(sfx);
       });
 
       // O roteador pode trocar o IP da TV com o app aberto: o QR acompanha.

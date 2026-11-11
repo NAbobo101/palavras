@@ -1,26 +1,14 @@
 // Tela de entrada: QR code para o celular abrir o controle.
-import React, {useEffect, useRef} from 'react';
-import {Animated, StyleSheet, Text, View} from 'react-native';
+import React from 'react';
+import {StyleSheet, Text, View} from 'react-native';
 import {QrCode} from '../components/QrCode';
 import {colors, PAD} from '../theme';
 import type {Snapshot} from '../source';
 
 const STEPS = ['Conecte o celular no Wi-Fi da TV', 'Aponte a câmera para o QR code', 'No celular, escolha os jogadores e o tema'];
 
-function Pulse({children}: {children: React.ReactNode}) {
-  const v = useRef(new Animated.Value(0.35)).current;
-  useEffect(() => {
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(v, {toValue: 1, duration: 700, useNativeDriver: true}),
-        Animated.timing(v, {toValue: 0.35, duration: 700, useNativeDriver: true}),
-      ]),
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [v]);
-  return <Animated.View style={{opacity: v}}>{children}</Animated.View>;
-}
+// Sem animação em laço aqui: o lobby pode ficar aberto por horas, e cada ciclo de animação
+// nativa abre e fecha um cliente de display no Vega (ver RoundScreen.GuessPrompt).
 
 export function Lobby({snap}: {snap: Snapshot}) {
   const {info, joinUrl, error} = snap;
@@ -43,9 +31,7 @@ export function Lobby({snap}: {snap: Snapshot}) {
         {info.operatorConnected ? (
           <Text style={styles.ready}>✓ Celular conectado. Montando a partida…</Text>
         ) : (
-          <Pulse>
-            <Text style={styles.waiting}>Aguardando um celular…</Text>
-          </Pulse>
+          <Text style={styles.waiting}>Aguardando um celular…</Text>
         )}
       </View>
       <View style={styles.right}>

@@ -21,6 +21,10 @@ sync() {
   npm run --silent phone:build >/dev/null
   node tools/gen-packs.ts
   docker exec -u dev "$C" mkdir -p "$DEST"
+  # Apaga o código do espelho antes de copiar, para não sobrar arquivo removido ou movido.
+  # node_modules, build e o .tgz do módulo nativo ficam (o tar preserva as datas, então o
+  # módulo só recompila se o código dele mudou de verdade).
+  in_container "rm -rf shared packs test tools devhost phone/src phone/public phone/dist tv/src tv/websim native/hostserver/src native/hostserver/kepler"
   # Arquivos do git (inclusive os novos ainda não commitados) + os gerados que o build precisa.
   { git ls-files --cached --others --exclude-standard; echo tv/src/packsIndex.ts; find phone/dist -type f; } |
     sort -u | tar cf - -T - | docker exec -i -u dev "$C" tar xf - -C "$DEST"

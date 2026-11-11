@@ -20,7 +20,7 @@ die() { echo "ERRO: $*" >&2; exit 1; }
 
 build_native() {
   cd "$R/native/hostserver" || die "sem native/hostserver"
-  if [ -f "$TGZ" ] && [ -z "$(find kepler src CMakeLists.txt package.json -newer "$TGZ" -print -quit)" ]; then
+  if [ -f "$TGZ" ] && [ -z "$(find kepler src CMakeLists.txt package.json -type f -newer "$TGZ" -print -quit)" ]; then
     echo "módulo nativo: sem mudança"
     return 1
   fi

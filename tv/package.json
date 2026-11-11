@@ -12,6 +12,7 @@
     "@amazon-devices/hostserver": "file:../native/hostserver/amazon-devices-hostserver-0.1.0.tgz",
     "@amazon-devices/keplerscript-turbomodule-api": "1.2.5",
     "@amazon-devices/react-native-kepler": "~4.0.0",
+    "@amazon-devices/react-native-w3cmedia": "~2.3.2",
     "qrcode-generator": "1.4.4",
     "react": "19.2.0",
     "react-native": "0.83.0"
@@ -31,6 +32,8 @@
   "kepler": {
     "projectType": "application",
     "appName": "palavras",
-    "targets": ["tv"]
+    "targets": [
+      "tv"
+    ]
   }
 }

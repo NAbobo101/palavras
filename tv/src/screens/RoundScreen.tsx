@@ -28,7 +28,11 @@ function ValueBadge({value}: {value: number}) {
   );
 }
 
-/** "Fulano, qual é a resposta?" pulsando enquanto o jogador pensa. */
+/**
+ * "Fulano, qual é a resposta?" pulsa 3 vezes e para.
+ * Medido na TV: cada ciclo de animação nativa abre e fecha um cliente de display ("Display
+ * created/destroy" no log, 18 vezes em 12 s com o laço infinito). Laço sem fim, nunca.
+ */
 function GuessPrompt({name}: {name: string}) {
   const v = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -37,6 +41,7 @@ function GuessPrompt({name}: {name: string}) {
         Animated.timing(v, {toValue: 1, duration: 650, easing: Easing.inOut(Easing.quad), useNativeDriver: true}),
         Animated.timing(v, {toValue: 0, duration: 650, easing: Easing.inOut(Easing.quad), useNativeDriver: true}),
       ]),
+      {iterations: 3},
     );
     loop.start();
     return () => loop.stop();
