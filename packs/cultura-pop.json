@@ -1,27 +1,207 @@
 {
   "id": "cultura-pop",
-  "name": "Cultura pop",
-  "description": "Filmes, séries, jogos e música",
+  "name": "Cultura Pop",
+  "description": "Uma rodada nostálgica focada nas obras, marcos e figuras mais inesquecíveis do entretenimento global",
   "questions": [
-    { "q": "Lançado no ano de 1997, este épico romance cinematográfico afundou nas bilheterias mundiais quebrando todos os recordes", "a": "Titanic", "difficulty": "facil" },
-    { "q": "Com suas roupas vermelhas e azuis inconfundíveis, o icônico encanador bigodudo foi criado por uma gigante japonesa", "a": "Mario", "difficulty": "facil" },
-    { "q": "Durante a década de oitenta, este rei do pop imortalizou o aclamado e inovador passo moonwalk globalmente", "a": "Michael Jackson", "difficulty": "medio" },
-    { "q": "Disputas sangrentas pelo cobiçado trono de ferro marcaram intensamente esta aclamada série de fantasia medieval da televisão", "a": "Game of Thrones", "difficulty": "facil" },
-    { "q": "Considerada um fenômeno da cultura pop, esta franquia espacial introduziu os brilhantes sabres de luz nos cinemas", "a": "Star Wars", "difficulty": "facil" },
-    { "q": "Para capturar os adoráveis monstrinhos de bolso nesta famosa série de jogos utiliza-se um pequeno dispositivo esférico", "a": "Pokémon", "difficulty": "medio" },
-    { "q": "Ambientada na pitoresca cidade fictícia de Springfield, esta duradoura animação americana retrata as peripécias da família amarela", "a": "Os Simpsons", "difficulty": "facil" },
-    { "q": "A renomada escola de magia e bruxaria de Hogwarts abriga as aventuras do famoso menino de óculos", "a": "Harry Potter", "difficulty": "facil" },
-    { "q": "O famoso e bilionário vigilante noturno de Gotham combate o crime vestindo um sombrio traje de morcego preto", "a": "Batman", "difficulty": "facil" },
-    { "q": "Acompanhando a rotina de seis amigos inseparáveis vivendo em Nova York, esta sitcom dos anos noventa fez história", "a": "Friends", "difficulty": "medio" },
-    { "q": "Durante o ápice do renascimento da Disney, uma jovem sereia sonhadora abriu mão de sua bela voz", "a": "A Pequena Sereia", "difficulty": "medio" },
-    { "q": "Este pequeno personagem deformado e miserável da Terra Média vivia completamente obcecado por um poderoso anel dourado mágico", "a": "Gollum", "difficulty": "dificil" },
-    { "q": "Um desastroso parque de diversões lotado de perigosos dinossauros clonados protagoniza este aclamado filme de ficção científica", "a": "Jurassic Park", "difficulty": "medio" },
-    { "q": "Tornando-se a maior obra da banda Queen, esta canção icônica inovou ao misturar trechos de rock com ópera", "a": "Bohemian Rhapsody", "difficulty": "dificil" },
-    { "q": "Explorando os perigos mortais da inteligência artificial, esta clássica franquia de ação introduziu o implacável ciborgue exterminador futurista", "a": "O Exterminador do Futuro", "difficulty": "medio" },
-    { "q": "Dominando rapidamente milhões de jovens do mundo inteiro, este aplicativo popularizou imensamente os vídeos curtos de coreografias virais", "a": "TikTok", "difficulty": "medio" },
-    { "q": "Abrigando uma coleção imensa de heróis poderosos, esta gigante editora de quadrinhos criou os formidáveis Vingadores originais", "a": "Marvel", "difficulty": "facil" },
-    { "q": "Ocultando sua identidade secreta sob o disfarce de um desajeitado repórter, este poderoso alienígena kriptoniano protege Metrópolis diariamente", "a": "Superman", "difficulty": "medio" },
-    { "q": "Imortalizada pelos blocos coloridos de montar, esta tradicional marca dinamarquesa estimula fortemente a criatividade livre de muitas crianças", "a": "LEGO", "difficulty": "facil" },
-    { "q": "Liderada pelo sábio e poderoso professor Xavier, esta fabulosa equipe heroica apresenta um icônico grupo de mutantes marginalizados", "a": "X-Men", "difficulty": "facil" }
+    {
+      "q": "Conhecido mundialmente pelo título de Rei do Pop por seus milhares de fiéis e devotos admiradores",
+      "a": "Michael Jackson",
+      "difficulty": "facil"
+    },
+    {
+      "q": "O principal representante icônico do lado sombrio na franquia original e fantástica de ópera espacial",
+      "a": "Darth Vader",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Famosa escola britânica oculta inteiramente focada em magia e bruxaria onde o menino que sobreviveu estudou",
+      "a": "Hogwarts",
+      "difficulty": "facil"
+    },
+    {
+      "q": "O pequeno e amarelo clássico rato elétrico que sempre acompanha lealmente o jovem mestre Ash",
+      "a": "Pikachu",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Residente atrapalhado incrivelmente apaixonado por comer deliciosas rosquinhas em Springfield durante a famosa e clássica série",
+      "a": "Homer Simpson",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Célebre mascote histórico da Nintendo que sempre atua bravamente como encanador resgatando lindas princesas do perigo",
+      "a": "Super Mario",
+      "difficulty": "facil"
+    },
+    {
+      "q": "O colossal transatlântico trágico cinematográfico que afundou tragicamente ao colidir com um enorme iceberg no oceano",
+      "a": "Titanic",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Protetor noturno incansável e mascarado vigilante conhecido publicamente como o justiceiro Cavaleiro das Trevas na metrópole",
+      "a": "Batman",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Supergrupo heroico originalmente formado nos quadrinhos para proteger agressivamente o planeta contra a perigosa ameaça alienígena",
+      "a": "Vingadores",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Filme cyberpunk revolucionário onde o escolhido herói precisa obrigatoriamente escolher tomar a intrigante pílula vermelha libertadora",
+      "a": "Matrix",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Cantora excêntrica talentosa que marcou e chocou inúmeras premiações ao usar um inusitado vestido de carne crua",
+      "a": "Lady Gaga",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Gigante pioneira americana do entretenimento caseiro que popularizou drasticamente as enormes plataformas de streaming modernas no mundo",
+      "a": "Netflix",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Aclamada e premiada animação irônica focada exatamente nas incríveis aventuras de um mal-humorado ogro verde distante",
+      "a": "Shrek",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Clássica e amada série cômica noventista cujos protagonistas passavam muito tempo relaxando no famoso Central Perk diariamente",
+      "a": "Friends",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Lenda musical consagrada globalmente com o imponente e grandioso título de absoluta Rainha do Pop internacional",
+      "a": "Madonna",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Longa animado memorável e marcante responsável por popularizar a incrível filosofia do famoso lema Hakuna Matata africano",
+      "a": "O Rei Leão",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Produção televisiva violenta e épica baseada nas batalhas cruéis pela grandiosa posse do cobiçado Trono de Ferro ocidental",
+      "a": "Game of Thrones",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Aclamado e premiado drama televisivo sobre um cansado professor que vira um temido produtor de metanfetamina azul",
+      "a": "Breaking Bad",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Jogo eletrônico atemporal e clássico focado na nobre e heroica jornada do jovem e valente guerreiro Link",
+      "a": "The Legend of Zelda",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Herói nova-iorquino carismático adolescente cuja verdadeira identidade secreta sempre foi o pobre fotógrafo Peter Parker camuflado",
+      "a": "Homem-Aranha",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Fenômeno nostálgico oitentista sobre um leal grupo tentando arduamente resgatar o amigo preso no assustador Mundo Invertido escuro",
+      "a": "Stranger Things",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Artista multifacetada mundialmente idolatrada por milhões que atende carinhosamente pelo seu majestoso apelido de Queen B americana",
+      "a": "Beyoncé",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Franquia interativa altamente popular e amplamente celebrada como o maior e mais famoso simulador de vida virtual",
+      "a": "The Sims",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Quinteto britânico pop de sucesso gigantesco que popularizou intensamente o forte lema empoderador do Girl Power feminino",
+      "a": "Spice Girls",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Árcade retrô colorido inesquecível focado simplesmente em comer deliciosas pílulas num brilhante labirinto fugindo de insistentes fantasmas virtuais",
+      "a": "Pac-Man",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Sucesso épico de bilheteria astronômico maravilhosamente ambientado na bela e vibrante floresta de Pandora junto da pacífica raça",
+      "a": "Avatar",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Grande e histórico marco cinematográfico focado na desastrosa criação de perigosos e primitivos dinossauros recriados pelo valioso âmbar",
+      "a": "Jurassic Park",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Ícone musical pop dos anos noventa conhecida eternamente pela agressiva mídia como a controversa Princesa do Pop americana",
+      "a": "Britney Spears",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Obra de ficção científica britânica estrelada pelo excêntrico viajante temporal que pilota a emblemática nave TARDIS azul",
+      "a": "Doctor Who",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Carismático e extremamente corajoso professor que trabalha incansavelmente como arqueólogo empunhando um marcante e sonoro chicote longo",
+      "a": "Indiana Jones",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Cultuado e perturbador suspense psicológico indie totalmente centrado nas visões macabras do assustador coelho Frank prevendo o futuro",
+      "a": "Donnie Darko",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Polêmico e subversivo filme cult cujo incrível enredo violento popularizou imensamente a temida e imutável primeira regra calada",
+      "a": "Clube da Luta",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Aclamado e sombrio drama surrealista televisivo inteiramente responsável por investigar intensamente quem realmente matou a jovem Laura Palmer tragicamente",
+      "a": "Twin Peaks",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Prestigiada e alternativa banda inglesa de rock responsável por marcar uma geração lançando o disco OK Computer mundialmente",
+      "a": "Radiohead",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Enigmático e absurdamente lendário duo eletrônico francês que sempre atuava escondendo os verdadeiros rostos sob icônicos capacetes robóticos luminosos",
+      "a": "Daft Punk",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Visionário e brilhante diretor japonês de jogos aclamado mundialmente por conceber toda a complexa franquia Metal Gear furtiva",
+      "a": "Hideo Kojima",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Icônico longa não-linear dirigido por Quentin Tarantino envolvendo parceiros mafiosos discutindo agressivamente e uma misteriosa maleta dourada secreta",
+      "a": "Pulp Fiction",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Intensa animação nipônica fortemente protagonizada pelo complexo e depressivo piloto Shinji Ikari controlando gigantescos e bizarros mechas biomecânicos colossais",
+      "a": "Evangelion",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Projeto musical experimental e inovador muito bem liderado por Damon Albarn concebido brilhantemente como a principal banda virtual ilustrada",
+      "a": "Gorillaz",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Estúdio de animação oriental lendário cofundado pelo magnífico mestre Hayao Miyazaki totalmente responsável pela belíssima jornada de Chihiro fantástica",
+      "a": "Studio Ghibli",
+      "difficulty": "dificil"
+    }
   ]
 }

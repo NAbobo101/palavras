@@ -75,7 +75,7 @@ function scoreboard(v: View, highlight = -1) {
 }
 
 function hud(v: View) {
-  return `<div class="hud"><span>Rodada ${v.round} de ${v.totalRounds}</span><span class="value">vale <b>${pts(v.value)}</b></span></div>`;
+  return `<div class="hud"><span>Rodada ${v.round} de ${v.totalRounds}${v.theme ? ` · ${esc(v.theme)}` : ''}</span><span class="value">vale <b>${pts(v.value)}</b></span></div>`;
 }
 
 function phrase(v: View) {

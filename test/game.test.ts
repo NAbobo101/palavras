@@ -196,3 +196,32 @@ test('ranking com empate', () => {
     ['1B', '2A', '2C', '4D'],
   );
 });
+
+test('tema misturado: sorteio alterna os temas e a visão mostra o tema da vez', async () => {
+  const {mixThemes} = await import('../shared/game.ts');
+  const themes = ['A', 'B', 'C'];
+  const sizes = [10, 6, 3];
+  const questions = themes.flatMap((t, k) =>
+    Array.from({length: sizes[k]}, (_, i) => ({q: `pergunta ${t} ${i}`, a: `${t}${i}`, theme: t})),
+  );
+  let seed = 7;
+  const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let trial = 0; trial < 50; trial++) {
+    const deck = mixThemes(questions, random);
+    assert.equal(deck.length, questions.length, 'todas as perguntas entram, sem repetir');
+    assert.equal(new Set(deck.map(q => q.a)).size, questions.length);
+    // Enquanto os 3 temas têm pergunta, cada volta de 3 tem um de cada.
+    for (let i = 0; i < 9; i += 3) assert.deepEqual(deck.slice(i, i + 3).map(q => q.theme).sort(), themes);
+    // Mesmo tema seguido só quando sobrou um tema só (o A, que é o maior).
+    for (let i = 1; i < deck.length; i++)
+      if (deck[i].theme === deck[i - 1].theme) assert.ok(i >= 15 && deck[i].theme === 'A', `repetiu ${deck[i].theme} na posição ${i}`);
+  }
+  const mixed: Pack = {id: 'todos', name: 'Todos os temas', mixed: true, questions};
+  const r = reduce(initialState(), {type: 'setup', players: ['Ana', 'Bia'], packId: 'todos', rounds: 6}, {packs: {todos: mixed}, random});
+  assert.ok(r.ok);
+  const v = viewFor(r.state, 'viewer');
+  assert.equal(v.packName, 'Todos os temas');
+  assert.ok(themes.includes(v.theme!));
+  assert.deepEqual(r.state.deck.slice(0, 3).map(q => q.theme).sort(), themes);
+  assert.equal(viewFor(run([{type: 'setup', players: ['Ana', 'Bia'], packId: 'teste'}]), 'viewer').theme, null);
+});

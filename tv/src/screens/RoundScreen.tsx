@@ -89,7 +89,7 @@ export function RoundScreen({v}: {v: GameView}) {
     <View style={styles.root}>
       <View style={styles.hud}>
         <Text style={styles.hudText}>
-          Rodada {v.round} de {v.totalRounds} · {v.packName}
+          Rodada {v.round} de {v.totalRounds} · {v.theme ?? v.packName}
         </Text>
         {!ending && <ValueBadge value={v.value} />}
       </View>

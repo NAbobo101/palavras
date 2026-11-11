@@ -1,0 +1,207 @@
+{
+  "id": "futebol",
+  "name": "Futebol",
+  "description": "Viaje pela história e curiosidades do esporte mais popular do mundo nestas perguntas desafiadoras.",
+  "questions": [
+    {
+      "q": "Vestindo maravilhosamente a sagrada camisa dez santista, o lendário gênio brasileiro ostenta uma pesada coroa majestosa",
+      "a": "Pelé",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Dona de inegável supremacia absoluta histórica, a fantástica nação sul-americana levantou impressionantes cinco taças douradas esportivas",
+      "a": "Brasil",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Com sua invejável sala repleta de relíquias, o gigantesco time madrilenho atua maravilhosamente no formidável Bernabéu imponente",
+      "a": "Real Madrid",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Tornando as noites continentais absolutamente mágicas anualmente, aquele brilhante torneio europeu oferta a desejada taça orelhuda prateada",
+      "a": "Champions League",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Durante intermináveis temporadas geniais seguidas, o talentoso astro argentino baixinho brilhou intensamente trajando o uniforme culé glorioso",
+      "a": "Lionel Messi",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Conhecido pela intensa obsessão atlética insaciável, o vaidoso atacante lusitano comemora seus tentos gritando siuuu orgulhosamente",
+      "a": "Cristiano Ronaldo",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Erguido no fervoroso coração carioca metropolitano, o majestoso palco verde testemunhou duas dolorosas tristes finais mundiais",
+      "a": "Maracanã",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Objeto esférico de profundo desejo coletivo, a mágica redonda persegue implacavelmente as fortes redes dos adversários",
+      "a": "Bola",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Responsável por manter a rigorosa disciplina campal, este solitário profissional distribui cartões amarelos usando apitos estridentes",
+      "a": "Árbitro",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Sediada na fria e rica Suíça, a poderosa federação central dita as complexas regras internacionais rigidamente",
+      "a": "FIFA",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Nesta absurda manobra aérea plástica, o talentoso jogador chuta as costas da redonda num incrível salto",
+      "a": "Bicicleta",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Pintado perfeitamente com listras impecáveis simétricas, este famoso tapete retangular aguarda as chuteiras dos grandes ídolos",
+      "a": "Campo",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Ostentando um perigoso diabo no escudo, a tradicional esquadra inglesa vermelha domina o sonhador Old Trafford majestosamente",
+      "a": "Manchester United",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Protegendo estoicamente o limite sagrado final, este corajoso atleta mascarado agarra venenosos chutes usando luvas reforçadas",
+      "a": "Goleiro",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Apesar do belíssimo estandarte tricolor pátrio, a imponente força tetracampeã europeia joga sempre trajando malhas azuis tradicionais",
+      "a": "Itália",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Protagonizando um absoluto épico milagre turco, a brava equipe vermelha britânica derrotou o italiano bicho papão",
+      "a": "Liverpool",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Elevando os padrões táticos absurdamente modernos, o brilhante careca catalão revolucionou o mágico conceito de posse perfeitamente",
+      "a": "Pep Guardiola",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Apelidado respeitosamente de valente pequeno galo, o histórico ídolo rubro-negro marcou gerações cobrando faltas perfeitamente indefensáveis",
+      "a": "Zico",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Criada visando punir os banheiristas preguiçosos, esta odiada lei cruel britânica regula a ultrapassagem da defesa",
+      "a": "Impedimento",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Sempre mastigando sua inseparável goma elástica, o formidável chefe escocês liderou os bravos diabos durante décadas",
+      "a": "Alex Ferguson",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Através de uma histórica jornada impecável, os fantásticos artilheiros londrinos levantaram aquela taça jogando completamente invictos absolutos",
+      "a": "Arsenal",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Gritando as glórias da navegação lusitana, o apaixonado esquadrão carioca ergueu as imensas colunas de Januário orgulhosamente",
+      "a": "Vasco da Gama",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Nascida nos bairros operários intensos portenhos, a assustadora rivalidade argentina opõe lutadores incansáveis aos arrogantes milionários locais",
+      "a": "Boca Juniors e River Plate",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Girando intensamente uma imbatível máquina laranja, o saudoso ponta holandês eternizou a impressionante fluidez do carrossel mágico",
+      "a": "Johan Cruyff",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Impondo uma humilhante amarga derrota caseira, a implacável força germânica maculou profundamente o orgulho dos anfitriões",
+      "a": "Alemanha",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Inspirado pelo rápido golpe asiático, o lendário craque bigodudo brasileiro imortalizou maravilhosamente o impressionante drible elástico impecável",
+      "a": "Rivelino",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Colecionando imensas maravilhosas taças por toda Europa, o polêmico e acrobático astro sueco exala uma enorme arrogância",
+      "a": "Zlatan Ibrahimovic",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Alcançando o maravilhoso cume sonhado continental, este valente esquadrão catarinense encontrou uma indescritível e severa tragédia colombiana",
+      "a": "Chapecoense",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Banhada pelos charmosos românticos rios gauleses, a vaidosa equipe metropolitana domina nacionalmente graças aos pesados cofres cataris infindáveis",
+      "a": "Paris Saint-Germain",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Celebrando os heroicos destemidos guerreiros americanos, o brutal torneio continental recompensa os melhores clubes com taças suadas",
+      "a": "Copa Libertadores",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Desaparecendo num piscar furtivo obscuro inglês, a desejada recompensa dourada global retornou após os latidos do cãozinho herói",
+      "a": "Taça Jules Rimet",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Agindo com uma surreal coragem inconsequente, o excêntrico cabeludo arqueiro andino parou o esférico imitando um escorpião perfeitamente",
+      "a": "René Higuita",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Orgulhando uma nação pequena fria sul-americana, os pioneiros atletas celestes faturaram o primeiro glorioso e imortal campeonato",
+      "a": "Uruguai",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Enfrentando o ensurdecedor massivo rugido carioca, um valente e sério capitão vizinho calou duzentas mil almas amargas",
+      "a": "Obdulio Varela",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Caminhando por iluminadas vibrantes ruas londrinas, o engenhoso árbitro encontrou nos brilhantes semáforos uma severa punição universal",
+      "a": "Ken Aston",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Cravando uma ridícula impossível fantástica marca inalcançável, o implacável rompedor francês anotou invejáveis treze gols numa copa",
+      "a": "Just Fontaine",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Pertencendo ao outrora rígido forte sistema militar, este indomável gigante romeno faturou brilhantemente o maior torneio europeu",
+      "a": "Steaua Bucareste",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Esbanjando um absurdo mágico carisma africano, o velho e inesgotável artilheiro surpreendeu bailando maravilhosamente abraçando a bandeirinha cravada",
+      "a": "Roger Milla",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Quebrando o intenso sombrio clima mortal trincheiro, soldados exaustos depositaram pesadas armas chutando bolas no gélido natal nevado",
+      "a": "Trégua de Natal",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Transformando os gramados num violento caótico campo bélico, o sombrio confronto luso-holandês acumulou dezesseis cartões incrivelmente vergonhosos",
+      "a": "Batalha de Nuremberg",
+      "difficulty": "dificil"
+    }
+  ]
+}

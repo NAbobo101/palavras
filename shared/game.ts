@@ -10,6 +10,8 @@ export interface Question {
   q: string;
   a: string;
   difficulty?: Difficulty;
+  /** Nome do tema de origem (só nas perguntas do tema misturado). */
+  theme?: string;
 }
 
 export interface Pack {
@@ -17,6 +19,8 @@ export interface Pack {
   name: string;
   description?: string;
   questions: Question[];
+  /** Tema misturado: o sorteio alterna entre os temas de origem (Question.theme). */
+  mixed?: boolean;
 }
 
 export interface PackInfo {
@@ -77,8 +81,8 @@ export type Result = {ok: true; state: GameState} | {ok: false; error: string; s
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 8;
 export const MIN_WORDS = 3;
-/** Cabe numa grade de 5 x 4 na TV. Os temas do João têm frases de 13 a 18 palavras. */
-export const MAX_WORDS = 20;
+/** Cabe numa grade de 5 x 5 na TV. Os temas do João têm frases de 15 a 23 palavras. */
+export const MAX_WORDS = 24;
 export const MAX_NAME = 16;
 
 export function initialState(): GameState {
@@ -131,6 +135,33 @@ function shuffle<T>(list: T[], random: () => number): T[] {
   return out;
 }
 
+/**
+ * Baralho do tema misturado: embaralha cada tema e vai tirando uma pergunta de cada, em ordem
+ * sorteada a cada volta. Em qualquer trecho do começo, os temas aparecem em número parecido, e o
+ * mesmo tema não vem duas vezes seguidas enquanto houver outro disponível.
+ */
+export function mixThemes(questions: Question[], random: () => number): Question[] {
+  const groups = new Map<string, Question[]>();
+  for (const q of questions) {
+    const key = q.theme ?? '';
+    const g = groups.get(key);
+    if (g) g.push(q);
+    else groups.set(key, [q]);
+  }
+  const queues = [...groups.values()].map(g => shuffle(g, random));
+  const out: Question[] = [];
+  for (;;) {
+    const order = shuffle(queues.filter(q => q.length > 0), random);
+    if (order.length === 0) break;
+    // Vira de volta sem repetir o último tema da volta anterior.
+    if (order.length > 1 && out.length && order[0][0].theme === out[out.length - 1].theme) {
+      [order[0], order[1]] = [order[1], order[0]];
+    }
+    for (const q of order) out.push(q.pop()!);
+  }
+  return out;
+}
+
 function startRound(s: GameState, round: number, starter: number): GameState {
   const question = s.deck[round];
   return {
@@ -169,7 +200,7 @@ export function reduce(s: GameState, cmd: Command, ctx: Ctx): Result {
       if (!pack || pack.questions.length === 0) return fail(s, 'Pacote de perguntas não encontrado.');
       const total = pack.questions.length;
       const rounds = Math.max(1, Math.min(total, Math.floor(Number(cmd.rounds) || total)));
-      const deck = shuffle(pack.questions, ctx.random).slice(0, rounds);
+      const deck = (pack.mixed ? mixThemes(pack.questions, ctx.random) : shuffle(pack.questions, ctx.random)).slice(0, rounds);
       const base: GameState = {
         ...initialState(),
         players: names.map(name => ({name, score: 0})),
@@ -237,6 +268,8 @@ export interface View {
   turn: number;
   packId: string;
   packName: string;
+  /** Tema da pergunta atual, quando o pacote é o misturado. */
+  theme: string | null;
   /** 1 a totalRounds. */
   round: number;
   totalRounds: number;
@@ -263,6 +296,7 @@ export function viewFor(s: GameState, role: Role): View {
     turn: s.turn,
     packId: s.packId,
     packName: s.packName,
+    theme: (s.words.length && s.deck[s.round]?.theme) || null,
     round: s.deck.length ? s.round + 1 : 0,
     totalRounds: s.deck.length,
     words: s.words.map((w, i) => (open || s.revealed.includes(i) ? w : null)),

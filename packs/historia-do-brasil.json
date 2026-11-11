@@ -1,0 +1,207 @@
+{
+  "id": "historia-do-brasil",
+  "name": "História do Brasil",
+  "description": "Desafie seus conhecimentos sobre os grandes fatos, heróis e momentos marcantes da história brasileira.",
+  "questions": [
+    {
+      "q": "Navegante português responsável por comandar no ano quinhentos a frota do descobrimento marítimo do território brasileiro",
+      "a": "Pedro Álvares Cabral",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Documento histórico escrito em mil quinhentos para relatar ao rei português o achamento das terras brasileiras",
+      "a": "Carta de Pero Vaz de Caminha",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Acordo internacional celebrado em mil quatrocentos e noventa e quatro para dividir as terras descobertas ultimamente",
+      "a": "Tratado de Tordesilhas",
+      "difficulty": "facil"
+    },
+    {
+      "q": "No período da América portuguesa a cidade escolhida para exercer o posto de primeira capital colonial foi",
+      "a": "Salvador",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Considerado o principal líder e estrategista do famoso Quilombo dos Palmares na luta antiescrava colonial",
+      "a": "Zumbi dos Palmares",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Movimento emancipacionista ocorrido em Minas Gerais no ano de mil setecentos e oitenta e nove liderado por",
+      "a": "Inconfidência Mineira",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Patrono da inconfidência que acabou sendo executado e esquartejado pela coroa portuguesa em mil setecentos e noventa",
+      "a": "Tiradentes",
+      "difficulty": "facil"
+    },
+    {
+      "q": "A importante transferência militar e diplomática da família real portuguesa para o território brasileiro ocorreu no ano",
+      "a": "1808",
+      "difficulty": "facil"
+    },
+    {
+      "q": "O ato histórico de proclamação da independência do Brasil às margens do riacho do Ipiranga foi realizado por",
+      "a": "Dom Pedro I",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Monarca responsável por governar o Império do Brasil até a proclamação da República em oitenta e nove",
+      "a": "Dom Pedro II",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Decreto imperial assinado pela princesa Isabel em mil oitocentos e oitenta e oito abolindo a escravidão nacional",
+      "a": "Lei Áurea",
+      "difficulty": "facil"
+    },
+    {
+      "q": "No ano de mil oitocentos e oitenta e nove o militar Marechal Deodoro da Fonseca proclamou oficialmente a",
+      "a": "República",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Presidente da República conhecido mundialmente pelo slogan político de cinquenta anos de progresso em apenas cinco de mandato",
+      "a": "Juscelino Kubitschek",
+      "difficulty": "facil"
+    },
+    {
+      "q": "A nova capital federal inaugurada no Planalto Central em mil novecentos e sessenta recebeu o nome de",
+      "a": "Brasília",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Líder gaúcho que assumiu o poder nacional após a Revolução de mil novecentos e trinta governando por quinze anos",
+      "a": "Getúlio Vargas",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Conflito armado travado em Pernambuco entre os senhores de engenho de Olinda e os comerciantes portugueses de Recife",
+      "a": "Guerra dos Mascates",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Revolta republicanista e separatista deflagrada em Pernambuco no ano de mil oitocentos e vinte e quatro liderada por",
+      "a": "Confederação do Equador",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Religioso e líder revolucionário nordestino que acabou sendo condenado à morte por fuzilamento durante a Confederação do Equador",
+      "a": "Frei Caneca",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Guerra regional gaúcha deflagrada no ano de mil oitocentos e trinta e cinco conhecida historicamente pelo nome de",
+      "a": "Guerra dos Farrapos",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Famosa combatente baiana que se disfarçou de homem para lutar nas guerras pela independência do Brasil na Bahia",
+      "a": "Maria Quitéria",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Embates armados sul-americanos em que a Tríplice Aliança formada por Brasil Argentina e Uruguai enfrentou o exército paraguaio",
+      "a": "Guerra do Paraguai",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Comunidade sertaneja baiana liderada por Antônio Conselheiro que foi destruída pelo exército brasileiro no final do século dezenove",
+      "a": "Guerra de Canudos",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Levante popular ocorrido na cidade do Rio de Janeiro em mil novecentos e quatro contra a imunização compulsória",
+      "a": "Revolta da Vacina",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Sanitarista brasileiro responsável por liderar as campanhas de erradicação da febre amarela e da varíola na capital federal",
+      "a": "Oswaldo Cruz",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Revolta dos marinheiros brasileiros liderada por João Cândido contra os castigos corporais aplicados nas embarcações da Marinha nacional",
+      "a": "Revolta da Chibata",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Manifestação artística e literária ocorrida no Theatro Municipal paulistano no ano de mil novecentos e vinte e dois",
+      "a": "Semana de Arte Moderna",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Mobilização armada deflagrada no estado de São Paulo em mil novecentos e trinta e dois exigindo nova Carta",
+      "a": "Revolução Constitucionalista de 1932",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Regime político autoritário instituído por Getúlio Vargas no ano de mil novecentos e trinta e sete sob censura",
+      "a": "Estado Novo",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Contingente militar enviado pelo Brasil para lutar contra os fascistas na Itália durante a Segunda Guerra Mundial",
+      "a": "Força Expedicionária Brasileira",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Campanha popular de grande mobilização nacional ocorrida em mil novecentos e oitenta e quatro reivindicando eleições diretas presidenciais",
+      "a": "Diretas Já",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Tentativa de colonização estabelecida por franceses protestantes na região da baía de Guanabara no século dezesseis durando pouco",
+      "a": "França Antártica",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Pacto de limites fronteiriços firmado em mil setecentos e cinquenta estabelecendo a posse das terras ocupadas de fato",
+      "a": "Tratado de Madrid",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Movimento popular de forte caráter abolicionista ocorrido na Bahia em mil setecentos e noventa e oito denominado formalmente",
+      "a": "Conjuração Baiana",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Revolta social sangrenta deflagrada na província do Grão-Pará entre mil oitocentos e trinta e cinco e quarenta",
+      "a": "Cabanagem",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Insurreição popular ocorrida na província do Maranhão entre os anos de mil oitocentos e trinta e oito",
+      "a": "Balaiada",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Revolução baiana temporária liderada pelo médico Francisco Sabino na cidade de Salvador durante a Regência Imperial",
+      "a": "Sabinada",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Legislação imperial promulgada no ano de mil oitocentos e cinquenta proibindo definitivamente o tráfico transatlântico de escravizados",
+      "a": "Lei Eusébio de Queirós",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Crise diplomática entre o Império do Brasil e a Grã-Bretanha ocorrida na década de mil oitocentos e sessenta",
+      "a": "Questão Christie",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Tratado bilateral firmado no ano de mil novecentos e três pelo qual o Brasil adquiriu o território acreano",
+      "a": "Tratado de Petrópolis",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Decreto autoritário emitido no ano de mil novecentos e sessenta e oito que endureceu radicalmente o regime militar",
+      "a": "AI-5",
+      "difficulty": "dificil"
+    }
+  ]
+}

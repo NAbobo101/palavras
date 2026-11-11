@@ -1,0 +1,207 @@
+{
+  "id": "cultura-geral-brasil",
+  "name": "Cultura Geral do Brasil",
+  "description": "Viaje pela história, geografia, esportes e manifestações culturais brasileiras nestas incríveis perguntas escondidas.",
+  "questions": [
+    {
+      "q": "Durante o governo do visionário presidente Juscelino Kubitschek, esta moderna e grandiosa capital federal foi finalmente inaugurada.",
+      "a": "Brasília",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Sendo considerado o nosso maior gênio literário nacional, ele fundou a imponente Academia Brasileira de Letras no Rio.",
+      "a": "Machado de Assis",
+      "difficulty": "facil"
+    },
+    {
+      "q": "O prato mais tradicional da culinária brasileira atual mistura deliciosos feijões pretos com variadas carnes de porco salgadas.",
+      "a": "Feijoada",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Localizado no alto do monte Corcovado, este belíssimo e gigantesco monumento de braços abertos abençoa nossa cidade.",
+      "a": "Cristo Redentor",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Mundialmente idolatrado por seu enorme talento no esporte, o eterno camisa dez brasileiro conquistou três históricas Copas do Mundo.",
+      "a": "Pelé",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Em termos de pura extensão territorial continental, este gigante estado da região norte abriga grande parte da densa floresta tropical.",
+      "a": "Amazonas",
+      "difficulty": "facil"
+    },
+    {
+      "q": "A festa mais famosa do nosso vibrante calendário nacional acontece tradicionalmente na rua pouco antes da sagrada quaresma.",
+      "a": "Carnaval",
+      "difficulty": "facil"
+    },
+    {
+      "q": "O maior e mais obstinado pioneiro da engenharia aeronáutica brasileira realizou seu histórico voo com o clássico avião 14-Bis.",
+      "a": "Santos Dumont",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Uma lúdica e veloz figura mitológica folclórica nacional fuma um longo cachimbo de barro e pula de uma perna só.",
+      "a": "Saci-Pererê",
+      "difficulty": "facil"
+    },
+    {
+      "q": "A talentosa e revolucionária pintora do reverenciado movimento modernista nacional surpreendeu a todos ao revelar o enigmático quadro Abaporu.",
+      "a": "Tarsila do Amaral",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Conhecida mundialmente pelas maravilhosas praias tropicais ensolaradas, esta famosa cidade costeira sediou a antiga corte portuguesa real durante anos.",
+      "a": "Rio de Janeiro",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Nossa mais refrescante e popular bebida alcoólica típica mistura a forte aguardente de cana com limão, açúcar e bastante gelo.",
+      "a": "Caipirinha",
+      "difficulty": "facil"
+    },
+    {
+      "q": "O docinho irresistível das clássicas festinhas de aniversário infantis leva bastante leite condensado, achocolatado em pó e muito granulado.",
+      "a": "Brigadeiro",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Nas calmas margens deste outrora pacato riacho histórico paulista, nosso jovem príncipe regente declarou a aguardada independência do país.",
+      "a": "Ipiranga",
+      "difficulty": "facil"
+    },
+    {
+      "q": "O eterno e habilidoso piloto de corridas nacional encantou os madrugadores conquistando três títulos mundiais na perigosa Fórmula Um.",
+      "a": "Ayrton Senna",
+      "difficulty": "facil"
+    },
+    {
+      "q": "O corajoso líder revolucionário e mártir inesquecível da conspiração chamada Inconfidência Mineira foi cruelmente morto por iniciar uma rebelião.",
+      "a": "Tiradentes",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Este charmoso movimento musical surgido nas praias cariocas misturou as batidas marcantes do samba com refinadas melodias do moderno jazz.",
+      "a": "Bossa Nova",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Trazida antigamente pelos povos africanos para o nosso país colonial, esta poética mistura de luta secreta e dança rítmica surpreende.",
+      "a": "Capoeira",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Esta icônica e carismática artista internacional luso-brasileira usava um belíssimo e extravagante chapéu decorado com dezenas de frutas nas suas apresentações.",
+      "a": "Carmen Miranda",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Completamente repleto de selvagem e exuberante rica biodiversidade aquática, este imenso bioma natural alagado inunda o nosso ensolarado centro-oeste.",
+      "a": "Pantanal",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Com um maravilhoso talento literário puramente criativo, ele brilhantemente inventou o mágico universo do Sítio do Picapau Amarelo para jovens.",
+      "a": "Monteiro Lobato",
+      "difficulty": "medio"
+    },
+    {
+      "q": "O tenso e excessivamente sangrento conflito ocorrido no duro sertão baiano foi inteiramente liderado pelo místico peregrino Antônio Conselheiro outrora.",
+      "a": "Guerra de Canudos",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Este maravilhoso e paradisíaco arquipélago ecológico oceânico extremamente preservado pertence oficialmente à jurisdição territorial do belo estado de Pernambuco.",
+      "a": "Fernando de Noronha",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Dotado de fina e elegante ironia lírica formidável, o brilhante romancista baiano publicou orgulhosamente o maravilhoso livro clássico chamado Gabriela.",
+      "a": "Jorge Amado",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Utilizando sempre curvas esculturais de puro concreto armado aparente, este genial arquiteto moderno desenhou os maiores e mais suntuosos palácios brasilienses.",
+      "a": "Oscar Niemeyer",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Considerado como um verdadeiro templo sagrado, este gigantesco e imponente estádio de futebol carioca sediou a traumática e dramática final de cinquenta.",
+      "a": "Maracanã",
+      "difficulty": "medio"
+    },
+    {
+      "q": "A colorida e animada manifestação popular típica do rico folclore maranhense celebra teatralmente a dramática morte e ressurreição do touro.",
+      "a": "Bumba Meu Boi",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Sendo absolutamente o maior e também mais influente tronco linguístico indígena nativo, forneceu belíssimos e sonoros nomes para rios variados.",
+      "a": "Tupi-Guarani",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Trabalhando brilhantemente como um excelente e viajado embaixador diplomático, este observador gênio literário mineiro escreveu a obra prima Grande Sertão Veredas.",
+      "a": "Guimarães Rosa",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Marcando assustadoramente o violento fenômeno social do perigoso banditismo rústico nordestino, teve o controverso e famoso atirador Lampião como absoluto líder.",
+      "a": "Cangaço",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Esta criativa e destemida pioneira artista visual moderna chocou completamente a elite cultural paulistana com sua famosa e polêmica exposição de pintura.",
+      "a": "Anita Malfatti",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Enfrentando as intensas dores de uma terrível e desconhecida doença progressiva degenerativa, esculpiu de maneira genial os doze profetas na clássica pedra-sabão.",
+      "a": "Aleijadinho",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "O maior e mais duradouro assentamento militar para rebeldes e diversos escravizados fugidos foi liderado bravamente pelo grandioso general Zumbi africano.",
+      "a": "Quilombo dos Palmares",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Criado cautelosamente por diplomatas antes mesmo da colonização oficial, este antigo documento histórico geopolítico ibérico separou silenciosamente o novo mundo descoberto.",
+      "a": "Tratado de Tordesilhas",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Com imensurável talento, o notável pintor brasileiro criou os monumentais painéis chamados Guerra e Paz.",
+      "a": "Candido Portinari",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Dona de inegável técnica escrita incrivelmente profunda e densamente psicológica, a inteligente e reclusa autora de A Hora da Estrela viveu conosco.",
+      "a": "Clarice Lispector",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Usando de notória e incisiva forte eloquência oral no combativo senado nacional, este formidável intelectual pernambucano impulsionou a urgente causa política abolicionista.",
+      "a": "Joaquim Nabuco",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Quebrando corajosamente diversas e antigas rígidas regras de comportamento machistas, a fenomenal e talentosa maestrina brasileira assinou a primeira marchinha feliz de carnaval.",
+      "a": "Chiquinha Gonzaga",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Liderando astutamente o rápido e tenso levante armado militar antimonarquia veloz, este forte e influente líder político assumiu nosso primeiro governo federal republicano.",
+      "a": "Marechal Deodoro da Fonseca",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Sendo consensualmente aclamado como o maior mestre compositor da nossa música erudita pura, ele incorporou o alegre folclore regional nas mais finas sinfonias.",
+      "a": "Heitor Villa-Lobos",
+      "difficulty": "dificil"
+    }
+  ]
+}

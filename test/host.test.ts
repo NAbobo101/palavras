@@ -213,3 +213,16 @@ test('transporte que falha (celular que não recebe) não quebra o anfitrião', 
   host.handleEvent({type: 'close', id: 1});
   assert.deepEqual(host.info(), {operatorConnected: false, clients: 0});
 });
+
+test('com dois temas ou mais, "Todos os temas" aparece primeiro na lista do celular', () => {
+  const outro: Pack = {id: 'outro', name: 'Outro', questions: [{q: 'um dois três', a: 'x'}]};
+  const sent: ServerMsg[] = [];
+  const host = new GameHost({packs: [pack, outro], transport: {send: (_id, t) => (sent.push(JSON.parse(t)), true), close() {}}});
+  host.handleEvent({type: 'open', id: 1});
+  host.handleEvent({type: 'msg', id: 1, data: JSON.stringify({t: 'hello', v: PROTOCOL_VERSION, clientId: 'celular-aaaa'})});
+  const w = sent.find(m => m.t === 'welcome') as Extract<ServerMsg, {t: 'welcome'}>;
+  assert.deepEqual(w.packs.map(p => [p.id, p.count]), [['todos', 3], ['teste', 2], ['outro', 1]]);
+  host.handleEvent({type: 'msg', id: 1, data: JSON.stringify({t: 'cmd', seq: 1, cmd: {type: 'setup', players: ['Ana', 'Bia'], packId: 'todos'}})});
+  assert.equal(host.state.phase, 'choosing');
+  assert.equal(host.state.deck.length, 3);
+});

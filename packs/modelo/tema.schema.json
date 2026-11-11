@@ -7,9 +7,10 @@
   "properties": {
     "$schema": {"type": "string"},
     "id": {
-      "description": "Identificador único entre todos os temas: letras minúsculas, números e hífen (ex.: filmes-anos-90).",
+      "description": "Identificador único entre todos os temas: letras minúsculas, números e hífen (ex.: filmes-anos-90). \"todos\" é reservado para o tema misturado.",
       "type": "string",
-      "pattern": "^[a-z0-9-]+$"
+      "pattern": "^[a-z0-9-]+$",
+      "not": {"const": "todos"}
     },
     "name": {
       "description": "Nome que aparece no celular na hora de escolher o tema.",
@@ -30,9 +31,9 @@
         "additionalProperties": false,
         "properties": {
           "q": {
-            "description": "A frase escondida na TV: de 3 a 20 palavras separadas por espaço (a pontuação fica junto da palavra). A rodada vale o número de palavras.",
+            "description": "A frase escondida na TV: de 3 a 24 palavras separadas por espaço (a pontuação fica junto da palavra). A rodada vale o número de palavras.",
             "type": "string",
-            "pattern": "^\s*\S+(\s+\S+){2,19}\s*$"
+            "pattern": "^\s*\S+(\s+\S+){2,23}\s*$"
           },
           "a": {
             "description": "A resposta certa, que só o operador vê durante a rodada.",

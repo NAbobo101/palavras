@@ -2,6 +2,22 @@
 import {DIFFICULTIES, MAX_WORDS, MIN_WORDS, splitWords} from './game.ts';
 import type {Difficulty, Pack, PackInfo} from './game.ts';
 
+/** Id do tema misturado, montado na hora com todos os outros. Nenhum arquivo pode usar. */
+export const MIXED_ID = 'todos';
+
+/** "Todos os temas": as perguntas de todos os pacotes, cada uma marcada com o tema de origem. */
+export function mixedPack(packs: Pack[]): Pack | null {
+  const sources = packs.filter(p => !p.mixed && p.questions.length > 0);
+  if (sources.length < 2) return null;
+  return {
+    id: MIXED_ID,
+    name: 'Todos os temas',
+    description: `Sorteio entre os ${sources.length} temas, alternando a cada rodada`,
+    mixed: true,
+    questions: sources.flatMap(p => p.questions.map(q => ({...q, theme: p.name}))),
+  };
+}
+
 /** Lista de problemas; vazia = pacote válido. */
 export function validatePack(raw: unknown, origin = 'pacote'): string[] {
   const errors: string[] = [];
@@ -9,6 +25,7 @@ export function validatePack(raw: unknown, origin = 'pacote'): string[] {
   const p = raw as Record<string, unknown>;
   if (typeof p.id !== 'string' || !/^[a-z0-9-]+$/.test(p.id))
     errors.push(`${origin}: "id" precisa ser texto com letras minúsculas, números e hífen`);
+  else if (p.id === MIXED_ID) errors.push(`${origin}: o id "${MIXED_ID}" é reservado para o tema misturado`);
   if (typeof p.name !== 'string' || !p.name.trim()) errors.push(`${origin}: falta "name"`);
   if (p.description !== undefined && typeof p.description !== 'string')
     errors.push(`${origin}: "description" precisa ser texto`);

@@ -5,7 +5,7 @@
 // desenvolvimento e os testes produzem o mesmo formato.
 import {initialState, reduce, viewFor} from './game.ts';
 import type {Command, GameState, Pack, PackInfo, Result, Role, View} from './game.ts';
-import {indexPacks, packInfo} from './packs.ts';
+import {indexPacks, mixedPack, packInfo} from './packs.ts';
 import {MAX_CLIENT_MSG, PROTOCOL_VERSION} from './protocol.ts';
 import type {ClientMsg, ServerMsg} from './protocol.ts';
 
@@ -62,8 +62,11 @@ export class GameHost {
 
   constructor(opts: HostOptions) {
     this.transport = opts.transport;
-    this.packs = indexPacks(opts.packs);
-    this.packList = opts.packs.map(packInfo);
+    // "Todos os temas" vem primeiro na lista do celular (e é o escolhido de saída).
+    const mixed = mixedPack(opts.packs);
+    const all = mixed ? [mixed, ...opts.packs] : opts.packs;
+    this.packs = indexPacks(all);
+    this.packList = all.map(packInfo);
     this.random = opts.random ?? Math.random;
     this.log = opts.log ?? (() => {});
   }

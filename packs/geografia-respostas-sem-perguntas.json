@@ -1,0 +1,207 @@
+{
+  "id": "geografia",
+  "name": "Geografia",
+  "description": "Desafie seus conhecimentos sobre países, capitais, acidentes geográficos e maravilhas naturais do planeta.",
+  "questions": [
+    {
+      "q": "Considerado o ponto mais alto do planeta o pico do Everest atrai alpinistas do mundo inteiro",
+      "a": "Monte Everest",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Atravessando a América do Sul este gigantesco rio Amazonas carrega o maior volume de água do planeta",
+      "a": "Rio Amazonas",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Cobrindo grande parte do norte africano o vasto deserto do Saara destaca-se pelas imensas dunas de areia",
+      "a": "Deserto do Saara",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Inaugurado no início do século vinte o famoso canal do Panamá conecta o Oceano Atlântico ao Pacífico",
+      "a": "Canal do Panamá",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Estendendo-se por dois continentes diferentes a imensa Rússia é territorialmente o maior país do planeta",
+      "a": "Rússia",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Totalmente cercado pela cidade de Roma o pequeno Vaticano é a menor nação soberana do mundo",
+      "a": "Vaticano",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Famoso por sua cultura milenar e tecnologia o arquipélago do Japão fica no extremo oriente asiático",
+      "a": "Japão",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Compreendendo todo um bloco continental próprio a distante Austrália é famosa por abrigar marsupiais únicos",
+      "a": "Austrália",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Separada da costa leste africana a grande ilha de Madagascar possui fauna e flora extremamente fascinantes",
+      "a": "Madagascar",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Pertencente ao reino da Dinamarca a gelada Groenlândia é reconhecida como a maior ilha da Terra",
+      "a": "Groenlândia",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Com seu calçadão de pedras portuguesas a famosa praia de Copacabana atrai milhões de turistas ao Rio",
+      "a": "Copacabana",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Berço de uma das civilizações mais antigas o histórico rio Nilo cruza quase todo o nordeste africano",
+      "a": "Rio Nilo",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Sede do poder da segunda maior economia mundial a metrópole de Pequim abriga a impressionante Cidade Proibida",
+      "a": "Pequim",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Banhado por três oceanos distintos o vasto país do Canadá possui a maior linha de costa do planeta",
+      "a": "Canadá",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Formada pelo choque entre placas tectônicas a imponente cordilheira do Himalaia abriga as maiores montanhas do mundo",
+      "a": "Himalaia",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Conhecido por suas águas densas onde nada afunda o impressionante Mar Morto fica na menor altitude terrestre",
+      "a": "Mar Morto",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Posicionado entre a Europa e o continente africano o histórico Estreito de Gibraltar liga o Atlântico ao Mediterrâneo",
+      "a": "Estreito de Gibraltar",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Construída estrategicamente sobre dois continentes a histórica cidade de Istambul divide a Europa da Ásia",
+      "a": "Istambul",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Situado na região remota da Sibéria o magnífico Lago Baikal é a reserva de água doce mais profunda",
+      "a": "Lago Baikal",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Composta por duas ilhas principais no Oceano Pacífico a deslumbrante Nova Zelândia exibe incríveis paisagens vulcânicas",
+      "a": "Nova Zelândia",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Erguendo-se solitário nas savanas da Tanzânia o majestoso vulcão Kilimanjaro é o ponto culminante da África",
+      "a": "Monte Kilimanjaro",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Localizado no norte do território chileno o árido Deserto do Atacama é considerado o mais seco do mundo",
+      "a": "Deserto do Atacama",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Símbolo sagrado e cultural de sua nação o gracioso monte Fuji destaca-se pela sua silhueta cônica perfeita",
+      "a": "Monte Fuji",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Reconhecido por seus moinhos e canais o país dos Países Baixos tem áreas abaixo do nível do mar",
+      "a": "Países Baixos",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Notável por suas tempestades elétricas constantes o grande Lago de Maracaibo fica no noroeste da Venezuela",
+      "a": "Lago de Maracaibo",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Repleta de geysers vulcões e geleiras a fascinante ilha da Islândia fica no limite do Círculo Polar Ártico",
+      "a": "Islândia",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Célebre por abrigar centenas de estátuas Moai a remota Ilha de Páscoa pertence ao território do Chile",
+      "a": "Ilha de Páscoa",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Estrategicamente posicionada bem no centro da Península Ibérica a vibrante cidade de Madri é a capital espanhola",
+      "a": "Madri",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Abrigando o maior ecossistema de recifes do planeta o Mar de Coral banha a costa nordeste australiana",
+      "a": "Mar de Coral",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Completamente encravado dentro do território sul-africano o pequeno reino do Lesoto é um enclave totalmente montanhoso",
+      "a": "Lesoto",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Sofrendo com um dos maiores desastres ambientais da história o encolhido Mar de Aral fica na Ásia Central",
+      "a": "Mar de Aral",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Frequentemente chamada de cidade do fim do mundo a remota Ushuaia fica no extremo sul da Argentina",
+      "a": "Ushuaia",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Separando a Sibéria do estado do Alasca o histórico Estreito de Bering conecta os oceanos Pacífico e Ártico",
+      "a": "Estreito de Bering",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Ancorado na altitude dos Andes como o lago navegável mais alto o Lago Titicaca divide Peru e Bolívia",
+      "a": "Lago Titicaca",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Guardando o famoso silo global de sementes o remoto arquipélago de Svalbard pertence ao território da Noruega",
+      "a": "Svalbard",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Mergulhando quase onze quilômetros no Pacífico a misteriosa Fossa das Marianas é o ponto mais profundo dos oceanos",
+      "a": "Fossa das Marianas",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Temida por sua extrema periculosidade a impiedosa montanha K2 é o segundo pico mais elevado do planeta",
+      "a": "K2",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Com o holandês como seu idioma oficial o pequeno Suriname é a menor nação da América do Sul",
+      "a": "Suriname",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Medido a partir de sua base submersa o gigantesco vulcão Mauna Kea supera em altura o próprio Everest",
+      "a": "Mauna Kea",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "Espalhado por uma vasta área oceânica o país de Kiribati é o primeiro a ver o amanhecer",
+      "a": "Kiribati",
+      "difficulty": "dificil"
+    }
+  ]
+}
