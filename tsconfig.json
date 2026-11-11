@@ -1,0 +1,19 @@
+{
+  // Só checagem de tipos: o Node roda os .ts direto (type stripping), o Vite e o Metro compilam os
+  // seus. Por isso: nada de enum/namespace (erasableSyntaxOnly) e imports com extensão .ts.
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["es2022", "dom"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["shared", "devhost", "test"]
+}

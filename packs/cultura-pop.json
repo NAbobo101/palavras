@@ -1,0 +1,27 @@
+{
+  "id": "cultura-pop",
+  "name": "Cultura pop",
+  "description": "Filmes, séries, jogos e música",
+  "questions": [
+    { "q": "Lançado no ano de 1997, este épico romance cinematográfico afundou nas bilheterias mundiais quebrando todos os recordes", "a": "Titanic", "difficulty": "facil" },
+    { "q": "Com suas roupas vermelhas e azuis inconfundíveis, o icônico encanador bigodudo foi criado por uma gigante japonesa", "a": "Mario", "difficulty": "facil" },
+    { "q": "Durante a década de oitenta, este rei do pop imortalizou o aclamado e inovador passo moonwalk globalmente", "a": "Michael Jackson", "difficulty": "medio" },
+    { "q": "Disputas sangrentas pelo cobiçado trono de ferro marcaram intensamente esta aclamada série de fantasia medieval da televisão", "a": "Game of Thrones", "difficulty": "facil" },
+    { "q": "Considerada um fenômeno da cultura pop, esta franquia espacial introduziu os brilhantes sabres de luz nos cinemas", "a": "Star Wars", "difficulty": "facil" },
+    { "q": "Para capturar os adoráveis monstrinhos de bolso nesta famosa série de jogos utiliza-se um pequeno dispositivo esférico", "a": "Pokémon", "difficulty": "medio" },
+    { "q": "Ambientada na pitoresca cidade fictícia de Springfield, esta duradoura animação americana retrata as peripécias da família amarela", "a": "Os Simpsons", "difficulty": "facil" },
+    { "q": "A renomada escola de magia e bruxaria de Hogwarts abriga as aventuras do famoso menino de óculos", "a": "Harry Potter", "difficulty": "facil" },
+    { "q": "O famoso e bilionário vigilante noturno de Gotham combate o crime vestindo um sombrio traje de morcego preto", "a": "Batman", "difficulty": "facil" },
+    { "q": "Acompanhando a rotina de seis amigos inseparáveis vivendo em Nova York, esta sitcom dos anos noventa fez história", "a": "Friends", "difficulty": "medio" },
+    { "q": "Durante o ápice do renascimento da Disney, uma jovem sereia sonhadora abriu mão de sua bela voz", "a": "A Pequena Sereia", "difficulty": "medio" },
+    { "q": "Este pequeno personagem deformado e miserável da Terra Média vivia completamente obcecado por um poderoso anel dourado mágico", "a": "Gollum", "difficulty": "dificil" },
+    { "q": "Um desastroso parque de diversões lotado de perigosos dinossauros clonados protagoniza este aclamado filme de ficção científica", "a": "Jurassic Park", "difficulty": "medio" },
+    { "q": "Tornando-se a maior obra da banda Queen, esta canção icônica inovou ao misturar trechos de rock com ópera", "a": "Bohemian Rhapsody", "difficulty": "dificil" },
+    { "q": "Explorando os perigos mortais da inteligência artificial, esta clássica franquia de ação introduziu o implacável ciborgue exterminador futurista", "a": "O Exterminador do Futuro", "difficulty": "medio" },
+    { "q": "Dominando rapidamente milhões de jovens do mundo inteiro, este aplicativo popularizou imensamente os vídeos curtos de coreografias virais", "a": "TikTok", "difficulty": "medio" },
+    { "q": "Abrigando uma coleção imensa de heróis poderosos, esta gigante editora de quadrinhos criou os formidáveis Vingadores originais", "a": "Marvel", "difficulty": "facil" },
+    { "q": "Ocultando sua identidade secreta sob o disfarce de um desajeitado repórter, este poderoso alienígena kriptoniano protege Metrópolis diariamente", "a": "Superman", "difficulty": "medio" },
+    { "q": "Imortalizada pelos blocos coloridos de montar, esta tradicional marca dinamarquesa estimula fortemente a criatividade livre de muitas crianças", "a": "LEGO", "difficulty": "facil" },
+    { "q": "Liderada pelo sábio e poderoso professor Xavier, esta fabulosa equipe heroica apresenta um icônico grupo de mutantes marginalizados", "a": "X-Men", "difficulty": "facil" }
+  ]
+}

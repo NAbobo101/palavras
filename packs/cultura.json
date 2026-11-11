@@ -1,0 +1,19 @@
+{
+  "id": "cultura",
+  "name": "Cinema, música e TV",
+  "description": "Filmes, séries, desenhos e música",
+  "questions": [
+    { "q": "Qual filme de 1997 conta a história de um navio que afunda no Atlântico?", "a": "Titanic" },
+    { "q": "Qual banda britânica tinha John, Paul, George e Ringo?", "a": "The Beatles" },
+    { "q": "Qual é o nome do bruxo de óculos que estuda em Hogwarts?", "a": "Harry Potter" },
+    { "q": "Qual cantor era conhecido como o Rei do Pop?", "a": "Michael Jackson" },
+    { "q": "Em qual cidade fictícia mora o Batman?", "a": "Gotham City" },
+    { "q": "Qual é o boneco de madeira cujo nariz cresce quando ele mente?", "a": "Pinóquio" },
+    { "q": "Qual série mostra um professor de química que passa a fabricar drogas?", "a": "Breaking Bad" },
+    { "q": "Qual desenho animado tem uma família amarela que mora em Springfield?", "a": "Os Simpsons" },
+    { "q": "Qual é o nome do leão protagonista do filme O Rei Leão?", "a": "Simba" },
+    { "q": "Qual saga de filmes tem Luke Skywalker e Darth Vader?", "a": "Star Wars (Guerra nas Estrelas)" },
+    { "q": "Quem compôs Garota de Ipanema junto com Vinicius de Moraes?", "a": "Tom Jobim" },
+    { "q": "Qual personagem da Turma da Mônica não gosta de tomar banho?", "a": "Cascão" }
+  ]
+}

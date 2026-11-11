@@ -1,0 +1,6 @@
+# Tudo em LF: os arquivos vão para o contêiner Linux na hora do build da TV.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.mp3 binary
+*.wav binary

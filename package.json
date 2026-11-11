@@ -1,0 +1,22 @@
+{
+  "name": "palavras",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Jogo de festa: a TV mostra a pergunta escondida palavra por palavra; o celular controla.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "npm run typecheck && npm test",
+    "dev": "node devhost/server.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "typescript": "~5.8.3",
+    "ws": "^8.18.0"
+  }
+}

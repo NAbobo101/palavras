@@ -1,0 +1,27 @@
+{
+  "id": "geografia",
+  "name": "Geografia",
+  "description": "Países, cidades e maravilhas naturais",
+  "questions": [
+    { "q": "Localizada na fronteira entre o Brasil e a Argentina, esta imponente maravilha natural atrai milhares de turistas anualmente", "a": "Cataratas do Iguaçu", "difficulty": "facil" },
+    { "q": "Este antigo e misterioso assentamento inca, encravado nos altos cumes peruanos, permaneceu oculto até o século passado", "a": "Machu Picchu", "difficulty": "facil" },
+    { "q": "Composta por milhares de ilhas, esta vasta nação asiática sofre frequentemente com intensos abalos sísmicos e atividade vulcânica", "a": "Indonésia", "difficulty": "medio" },
+    { "q": "Considerado o deserto mais árido do planeta Terra, esta extensa e inóspita região sul-americana possui paisagens quase marcianas", "a": "Deserto do Atacama", "difficulty": "facil" },
+    { "q": "Cortando vastos territórios africanos até desaguar no Mediterrâneo, este colossal e lendário curso de água nutre antigas civilizações", "a": "Rio Nilo", "difficulty": "facil" },
+    { "q": "Separando fisicamente a Europa da Ásia, esta imponente e extensa cadeia montanhosa russa guarda enormes riquezas minerais inexploradas", "a": "Montes Urais", "difficulty": "medio" },
+    { "q": "Sendo o lar das belas ruínas de Petra, este árido reino árabe carece de grandes reservas de petróleo", "a": "Jordânia", "difficulty": "medio" },
+    { "q": "Sendo a maior ilha do planeta, este vasto território gelado pertence politicamente ao reino dinamarquês, surpreendendo muitos curiosos", "a": "Groenlândia", "difficulty": "medio" },
+    { "q": "Totalmente cercado pelo território italiano, este minúsculo Estado independente abriga a principal autoridade religiosa da doutrina católica mundial", "a": "Vaticano", "difficulty": "facil" },
+    { "q": "Erguida majestosamente no movimentado porto nova-iorquino, esta colossal estátua foi um histórico e inesquecível presente do povo francês", "a": "Estátua da Liberdade", "difficulty": "facil" },
+    { "q": "Abrindo espaço para o cume mais alto do planeta, este pequeno país asiático atrai constantemente milhares de alpinistas", "a": "Nepal", "difficulty": "medio" },
+    { "q": "Localizado no extremo sul da península Ibérica, este pequeno território rochoso pertence politicamente ao distante Reino Unido europeu", "a": "Gibraltar", "difficulty": "dificil" },
+    { "q": "Constituída por impressionantes picos nevados e profundos fiordes, esta extensa nação escandinava enriqueceu enormemente graças à exploração petrolífera", "a": "Noruega", "difficulty": "medio" },
+    { "q": "Surgindo das intensas atividades tectônicas do oceano Pacífico, este alongado e estreito país sul-americano concentra frequentes tremores sísmicos", "a": "Chile", "difficulty": "facil" },
+    { "q": "Sendo a cidade mais populosa da Turquia, esta histórica metrópole euro-asiática já foi chamada de Constantinopla no passado", "a": "Istambul", "difficulty": "facil" },
+    { "q": "Servindo como fronteira natural entre duas nações norte-americanas, estas famosas cataratas geram impressionante quantidade de energia elétrica diariamente", "a": "Cataratas do Niágara", "difficulty": "medio" },
+    { "q": "Dominando grande parte do território australiano, este gigantesco e inóspito deserto avermelhado apresenta temperaturas extremas e pouca biodiversidade", "a": "Outback", "difficulty": "dificil" },
+    { "q": "Construída originalmente sobre um imenso pântano asteca, esta megalópole latino-americana sofre atualmente com afundamentos crônicos em seu solo", "a": "Cidade do México", "difficulty": "medio" },
+    { "q": "Sendo o lar da maior biodiversidade terrestre conhecida, esta vasta floresta tropical sul-americana sofre constantemente com graves desmatamentos", "a": "Amazônia", "difficulty": "facil" },
+    { "q": "Situado na remota e gélida região siberiana, este impressionante e profundo lago de água doce possui enorme volume", "a": "Lago Baikal", "difficulty": "medio" }
+  ]
+}

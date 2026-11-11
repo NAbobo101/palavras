@@ -1,0 +1,17 @@
+{
+  "id": "futebol",
+  "name": "Futebol",
+  "description": "Craques, clubes, estádios e Copas",
+  "questions": [
+    { "q": "O jogador que marcou mil gols na história do Santos e da seleção brasileira", "a": "Pelé", "difficulty": "facil" },
+    { "q": "Sede principal da famosa e trágica final da Copa do Mundo de 1950 no Brasil", "a": "Maracanã", "difficulty": "medio" },
+    { "q": "A única seleção a participar de absolutamente todas as edições do maior torneio de futebol", "a": "Brasil", "difficulty": "facil" },
+    { "q": "Técnico português que conquistou a Libertadores da América pelo Flamengo com uma campanha histórica", "a": "Jorge Jesus", "difficulty": "medio" },
+    { "q": "O icônico estádio argentino localizado no famoso bairro de La Boca em Buenos Aires", "a": "La Bombonera", "difficulty": "medio" },
+    { "q": "Jogada acrobática imortalizada pelo excêntrico goleiro René Higuita durante um jogo amistoso internacional", "a": "Defesa do Escorpião", "difficulty": "dificil" },
+    { "q": "Galardão anual entregue pela revista France Football ao melhor jogador do planeta na temporada", "a": "Bola de Ouro", "difficulty": "medio" },
+    { "q": "A punição máxima aplicada pelo árbitro para expulsar definitivamente um jogador indisciplinado do campo", "a": "Cartão Vermelho", "difficulty": "facil" },
+    { "q": "Primeiro país africano a conseguir alcançar a sonhada fase de semifinais em Mundiais masculinos", "a": "Marrocos", "difficulty": "dificil" },
+    { "q": "Maior artilheiro da história da prestigiada Liga dos Campeões da Europa com atuações memoráveis", "a": "Cristiano Ronaldo", "difficulty": "medio" }
+  ]
+}

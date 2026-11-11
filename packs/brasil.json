@@ -1,0 +1,19 @@
+{
+  "id": "brasil",
+  "name": "Brasil",
+  "description": "História, geografia e cultura brasileira",
+  "questions": [
+    { "q": "Em que ano o Brasil ganhou a sua primeira Copa do Mundo?", "a": "1958" },
+    { "q": "Qual é o maior estado brasileiro em área?", "a": "Amazonas" },
+    { "q": "Quem foi o primeiro presidente do Brasil?", "a": "Marechal Deodoro da Fonseca" },
+    { "q": "Qual cidade foi a capital do Brasil antes de Brasília?", "a": "Rio de Janeiro" },
+    { "q": "Qual é o nome da maior floresta tropical do mundo?", "a": "Floresta Amazônica" },
+    { "q": "Em que estado brasileiro ficam as Cataratas do Iguaçu?", "a": "Paraná" },
+    { "q": "Qual escritor brasileiro criou o personagem Dom Casmurro?", "a": "Machado de Assis" },
+    { "q": "Qual arquiteto projetou os principais prédios de Brasília?", "a": "Oscar Niemeyer" },
+    { "q": "Qual prato típico é feito com feijão preto e carnes de porco?", "a": "Feijoada" },
+    { "q": "Que rio brasileiro é conhecido como Velho Chico?", "a": "Rio São Francisco" },
+    { "q": "Em que dia se comemora a Independência do Brasil?", "a": "7 de setembro" },
+    { "q": "Qual piloto brasileiro foi o primeiro campeão mundial de Fórmula 1?", "a": "Emerson Fittipaldi" }
+  ]
+}

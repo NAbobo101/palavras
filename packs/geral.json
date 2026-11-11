@@ -1,0 +1,19 @@
+{
+  "id": "geral",
+  "name": "Conhecimentos gerais",
+  "description": "Ciência, geografia e curiosidades",
+  "questions": [
+    { "q": "Qual é o maior planeta do nosso sistema solar?", "a": "Júpiter" },
+    { "q": "Que elemento químico tem o símbolo O na tabela periódica?", "a": "Oxigênio" },
+    { "q": "Quantos lados tem a figura geométrica chamada hexágono?", "a": "Seis" },
+    { "q": "Qual oceano banha toda a costa do Brasil?", "a": "Oceano Atlântico" },
+    { "q": "Qual animal é conhecido como o rei da selva?", "a": "Leão" },
+    { "q": "Em que continente fica o deserto do Saara?", "a": "África" },
+    { "q": "Qual é o osso mais longo do corpo humano?", "a": "Fêmur" },
+    { "q": "Quem pintou o famoso quadro da Mona Lisa?", "a": "Leonardo da Vinci" },
+    { "q": "Qual é a língua com mais falantes nativos no mundo?", "a": "Mandarim (chinês)" },
+    { "q": "Que gás as plantas absorvem do ar para fazer a fotossíntese?", "a": "Gás carbônico (CO₂)" },
+    { "q": "Quantos minutos tem um dia inteiro?", "a": "1.440" },
+    { "q": "Qual é a capital da Austrália?", "a": "Camberra" }
+  ]
+}
