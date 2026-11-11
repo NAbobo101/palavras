@@ -6,7 +6,7 @@ import type {View} from '../../shared/game.ts';
 import type {HostInfo} from '../../shared/host.ts';
 import {PACKS} from './packsIndex';
 import {refreshDiag, say, setLogSink} from './log';
-import {playSfx, setSoundBase, soundStats, warmUpSound} from './sound';
+import {playSfx, releaseSound, setSoundBase, soundStats, warmUpSound} from './sound';
 import {sfxFor} from '../../shared/sfx.ts';
 import type {GameSource} from './source';
 
@@ -49,7 +49,10 @@ function safeJson(fn: () => string): unknown {
 }
 
 export function createNativeSource(): GameSource {
+  let controls: {suspend(): void; resume(): void} | null = null;
   return {
+    suspend: () => controls?.suspend(),
+    resume: () => controls?.resume(),
     start(onSnapshot) {
       const host = new GameHost({
         packs: PACKS,
@@ -61,7 +64,7 @@ export function createNativeSource(): GameSource {
       });
       // O C++ chama o listener de outra thread; a API do Turbo Module entrega no thread do JS.
       HostServer.setListener((raw: string) => host.handleEvent(raw));
-      const startError = HostServer.start(PORT, WWW_ROOT);
+      let startError = HostServer.start(PORT, WWW_ROOT);
       say(startError ? `servidor: ERRO ${startError}` : `servidor ouvindo na porta ${PORT}`);
 
       let ip = pickAddress(HostServer.getAddresses());
@@ -130,7 +133,31 @@ export function createNativeSource(): GameSource {
           }),
       );
 
+      // Segundo plano (Home, outro app): fecha a porta e solta os players de som, para não
+      // segurar rede e pipelines de mídia enquanto outro app (YouTube) roda. A partida continua
+      // na memória: ao voltar, a porta reabre e o celular reconecta sozinho.
+      let suspended = false;
+      controls = {
+        suspend() {
+          if (suspended) return;
+          suspended = true;
+          HostServer.stop();
+          void releaseSound();
+          say('segundo plano: porta ' + PORT + ' fechada e som liberado');
+        },
+        resume() {
+          if (!suspended) return;
+          suspended = false;
+          startError = HostServer.start(PORT, WWW_ROOT);
+          ip = pickAddress(HostServer.getAddresses());
+          say(startError ? `de volta: ERRO ao reabrir a porta: ${startError}` : `de volta: porta ${PORT} aberta (${ip || 'sem rede'})`);
+          if (!startError) warmUpSound();
+          emit();
+        },
+      };
+
       return () => {
+        controls = null;
         clearInterval(timer);
         if (paintTimer) clearTimeout(paintTimer);
         unsubscribe();

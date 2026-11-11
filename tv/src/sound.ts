@@ -31,6 +31,9 @@ let lastStart = 0;
 let played = 0;
 let dropped = 0;
 let worstBlock = 0;
+/** Muda a cada liberação: um play() que estava no meio desiste. */
+let generation = 0;
+const released = new WeakSet<AudioPlayer>();
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 
@@ -47,6 +50,7 @@ async function makePlayer(name: Sfx): Promise<AudioPlayer> {
   const p = new AudioPlayer();
   await p.initialize();
   p.addEventListener('error', () => {
+    if (released.has(p)) return; // erro do próprio deinitialize: não conta
     failures++;
     const err = (p as unknown as {error?: {code?: number; message?: string}}).error;
     say(`som: ERRO em ${name} (code=${err?.code} ${err?.message ?? ''})`);
@@ -96,7 +100,9 @@ async function pump(): Promise<void> {
       if (wait > 0) await sleep(wait);
       const name = queued;
       queued = null;
+      const gen = generation;
       const players = await getPool();
+      if (gen !== generation) continue; // som liberado enquanto esperava
       const p = players?.get(name);
       if (!p) continue;
       const t0 = Date.now();
@@ -138,6 +144,31 @@ async function pump(): Promise<void> {
   } finally {
     busy = false;
   }
+}
+
+/**
+ * Libera os players (app em segundo plano). Cada player segura um pipeline de mídia nativo
+ * (~11 threads); não podem ficar presos enquanto outro app, como o YouTube, toca vídeo.
+ * O próximo playSfx ou warmUpSound cria de novo.
+ */
+export async function releaseSound(): Promise<void> {
+  queued = null;
+  generation++;
+  const current = pool;
+  pool = null;
+  const players = current ? await current.catch(() => null) : null;
+  if (!players) return;
+  let ok = 0;
+  for (const [name, p] of players) {
+    released.add(p);
+    try {
+      await p.deinitialize();
+      ok++;
+    } catch (e) {
+      say(`som: deinitialize de ${name} falhou: ${String(e)}`);
+    }
+  }
+  say(`som: ${ok} de ${players.size} players liberados`);
 }
 
 /** Prepara os players antes do primeiro efeito (o initialize demora). */

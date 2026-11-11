@@ -46,11 +46,15 @@ build_app() {
   echo "app: typecheck..."
   npx tsc --noEmit -p tsconfig.json || die "typecheck do app"
   local before after
+  # Compara "diferente", não "mais novo": o relógio do contêiner já voltou no tempo (Docker
+  # Desktop depois de suspender o PC), e um .vpkg com data "no futuro" parecia não ter mudado.
   before=$(stat -c %Y "$VPKG" 2>/dev/null || echo 0)
   echo "app: build Release..."
   npm run build:release >/tmp/palavras-tv.log 2>&1 || { grep -nE "error|Error" /tmp/palavras-tv.log | head -20; die "build do app (ver /tmp/palavras-tv.log)"; }
   after=$(stat -c %Y "$VPKG" 2>/dev/null || echo 0)
-  [ "$after" -gt "$before" ] || die "o .vpkg não mudou: o build falhou sem avisar (ver /tmp/palavras-tv.log)"
+  # "Diferente", não "mais novo": o relógio do contêiner já voltou no tempo (Docker Desktop
+  # depois de suspender o PC), e um .vpkg com data "no futuro" parecia não ter mudado.
+  [ "$after" -ne "$before" ] || die "o .vpkg não mudou: o build falhou sem avisar (ver /tmp/palavras-tv.log)"
   echo "app: $VPKG ($(du -h "$VPKG" | cut -f1), $(date -d @"$after" +%H:%M:%S))"
 }
 

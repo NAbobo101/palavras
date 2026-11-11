@@ -23,6 +23,23 @@ export function setLogSink(fn: (text: string) => void, summary: () => string): v
   flushSoon();
 }
 
+/**
+ * Publica o /diag agora, sem esperar o timer. Em segundo plano o JS do app congela (medido:
+ * nenhum timer roda), então o que for dito logo antes só chega ao /diag se for publicado já.
+ */
+export function flushNow(): void {
+  if (timer) clearTimeout(timer);
+  timer = null;
+  if (!sink) return;
+  let top = '';
+  try {
+    top = header();
+  } catch (e) {
+    top = `resumo falhou: ${String(e)}`;
+  }
+  sink(`${top}\n\n${lines.join('\n')}\n`);
+}
+
 /** Republica o /diag (o cabeçalho tem a memória, que muda sem nenhuma linha nova). */
 export function refreshDiag(): void {
   flushSoon();

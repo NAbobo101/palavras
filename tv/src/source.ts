@@ -15,4 +15,8 @@ export interface Snapshot {
 export interface GameSource {
   /** Começa a entregar fotos da partida; devolve a função que para. */
   start(onSnapshot: (s: Snapshot) => void): () => void;
+  /** App foi para segundo plano: solta a rede e o som (a partida fica na memória). */
+  suspend?(): void;
+  /** App voltou para a frente: reabre a porta e o som. */
+  resume?(): void;
 }
