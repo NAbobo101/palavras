@@ -4,7 +4,7 @@
 // /ws. Para as telas da TV no navegador (websim), há também /display, que recebe a visão de quem
 // assiste a cada mudança. Isso só existe aqui: na TV a tela lê o GameHost direto, no mesmo processo.
 //
-// Uso: node devhost/server.ts [--port 8090] [--room 1234]
+// Uso: node devhost/server.ts [--port 8090]
 import {createServer} from 'node:http';
 import {existsSync, readFileSync, statSync} from 'node:fs';
 import {networkInterfaces} from 'node:os';
@@ -12,15 +12,14 @@ import {extname, join, normalize} from 'node:path';
 import {WebSocketServer} from 'ws';
 import type {WebSocket} from 'ws';
 import {GameHost} from '../shared/host.ts';
-import {WS_PATH} from '../shared/protocol.ts';
+import {PORT as DEFAULT_PORT, WS_PATH} from '../shared/protocol.ts';
 import {loadPacks} from './loadPacks.ts';
 
 const arg = (name: string, def: string) => {
   const i = process.argv.indexOf(`--${name}`);
   return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : def;
 };
-const PORT = Number(arg('port', '8090'));
-const ROOM = arg('room', '');
+const PORT = Number(arg('port', String(DEFAULT_PORT)));
 const PHONE_DIST = join(import.meta.dirname, '..', 'phone', 'dist');
 
 const MIME: Record<string, string> = {
@@ -55,7 +54,6 @@ let nextId = 1;
 
 const host = new GameHost({
   packs,
-  room: ROOM || undefined,
   log,
   transport: {
     send(id, text) {
@@ -70,9 +68,11 @@ const host = new GameHost({
   },
 });
 
+// O mesmo endereço que o QR da TV mostraria.
+const JOIN_URL = `http://${lanAddress()}:${PORT}/`;
 const displays = new Set<WebSocket>();
 host.subscribe((view, info) => {
-  const text = JSON.stringify({t: 'display', view, info});
+  const text = JSON.stringify({t: 'display', view, info, joinUrl: JOIN_URL});
   for (const d of displays) if (d.readyState === d.OPEN) d.send(text);
 });
 
@@ -115,7 +115,7 @@ server.on('upgrade', (req, socket, head) => {
       displays.add(ws);
       ws.on('close', () => displays.delete(ws));
       // subscribe chama na hora com o estado atual: inscreve, recebe a foto e já sai.
-      const unsubscribe = host.subscribe((view, info) => ws.send(JSON.stringify({t: 'display', view, info})));
+      const unsubscribe = host.subscribe((view, info) => ws.send(JSON.stringify({t: 'display', view, info, joinUrl: JOIN_URL})));
       unsubscribe();
       return;
     }
@@ -134,9 +134,7 @@ server.on('upgrade', (req, socket, head) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  const ip = lanAddress();
-  log(`servidor de desenvolvimento em http://${ip}:${PORT}/`);
-  log(`sala ${host.room} · celular: http://${ip}:${PORT}/?sala=${host.room}`);
+  log(`servidor de desenvolvimento · celular: ${JOIN_URL}`);
   log(`${packs.length} pacotes: ${packs.map(p => `${p.name} (${p.questions.length})`).join(', ')}`);
   if (!existsSync(PHONE_DIST)) log('phone/dist não existe: servindo página provisória');
 });

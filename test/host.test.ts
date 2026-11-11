@@ -20,7 +20,6 @@ function setup() {
   const inbox = new Map<number, ServerMsg[]>();
   const closed: number[] = [];
   const host = new GameHost({
-    room: '1234',
     packs: [pack],
     random: () => 0.9999,
     transport: {
@@ -35,10 +34,10 @@ function setup() {
     },
   });
   let nextId = 1;
-  const connect = (clientId: string, room = '1234') => {
+  const connect = (clientId: string) => {
     const id = nextId++;
     host.handleEvent({type: 'open', id, path: '/ws', addr: '192.168.15.20'});
-    host.handleEvent({type: 'msg', id, data: JSON.stringify({t: 'hello', v: PROTOCOL_VERSION, room, clientId})});
+    host.handleEvent({type: 'msg', id, data: JSON.stringify({t: 'hello', v: PROTOCOL_VERSION, clientId})});
     return id;
   };
   const cmd = (id: number, seq: number, c: Command) =>
@@ -51,19 +50,13 @@ function setup() {
 
 const START: Command = {type: 'setup', players: ['Ana', 'Bia'], packId: 'teste'};
 
-test('sala errada é recusada e fechada', () => {
-  const t = setup();
-  const id = t.connect('celular-aaaa', '9999');
-  assert.equal(t.last(id, 'denied')?.reason.includes('sala'), true);
-  assert.deepEqual(t.closed, [id]);
-  assert.equal(t.host.info().clients, 0);
-});
-
 test('versão diferente é recusada', () => {
   const t = setup();
   t.host.handleEvent({type: 'open', id: 7});
-  t.host.handleEvent({type: 'msg', id: 7, data: JSON.stringify({t: 'hello', v: 99, room: '1234', clientId: 'celular-aaaa'})});
-  assert.ok(t.last(7, 'denied'));
+  t.host.handleEvent({type: 'msg', id: 7, data: JSON.stringify({t: 'hello', v: 99, clientId: 'celular-aaaa'})});
+  assert.match(t.last(7, 'denied')?.reason ?? '', /Versão/);
+  assert.deepEqual(t.closed, [7]);
+  assert.equal(t.host.info().clients, 0);
 });
 
 test('o primeiro celular vira operador e recebe pacotes e estado', () => {
@@ -74,7 +67,7 @@ test('o primeiro celular vira operador e recebe pacotes e estado', () => {
   assert.equal(w?.lastSeq, 0);
   assert.deepEqual(w?.packs, [{id: 'teste', name: 'Teste', count: 2}]);
   assert.equal(t.last(id, 'state')?.view.phase, 'lobby');
-  assert.deepEqual(t.host.info(), {room: '1234', operatorConnected: true, clients: 1});
+  assert.deepEqual(t.host.info(), {operatorConnected: true, clients: 1});
 });
 
 test('comando repetido (mesmo seq) é aplicado uma vez só', () => {

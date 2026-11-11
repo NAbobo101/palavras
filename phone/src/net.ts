@@ -67,7 +67,6 @@ export class Connection {
   };
   onChange: () => void = () => {};
 
-  private readonly room: string;
   private readonly id = clientId();
   private ws: WebSocket | null = null;
   private seq = Number(load('palavras:seq')) || 0;
@@ -77,8 +76,7 @@ export class Connection {
   private pendingTimer: ReturnType<typeof setTimeout> | null = null;
   private errorTimer: ReturnType<typeof setTimeout> | null = null;
 
-  constructor(room: string) {
-    this.room = room;
+  constructor() {
     // Voltando para a aba (tela desbloqueada): reconecta na hora, sem esperar o próximo retry.
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') this.connectNow();
@@ -120,7 +118,7 @@ export class Connection {
     const proto = location.protocol === 'https:' ? 'wss' : 'ws';
     const ws = new WebSocket(`${proto}://${location.host}${WS_PATH}`);
     this.ws = ws;
-    ws.onopen = () => this.raw({t: 'hello', v: PROTOCOL_VERSION, room: this.room, clientId: this.id});
+    ws.onopen = () => this.raw({t: 'hello', v: PROTOCOL_VERSION, clientId: this.id});
     ws.onmessage = e => {
       let msg: ServerMsg;
       try {

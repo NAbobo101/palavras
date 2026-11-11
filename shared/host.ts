@@ -25,7 +25,6 @@ export interface HostEvent {
 }
 
 export interface HostInfo {
-  room: string;
   operatorConnected: boolean;
   /** Celulares identificados (operador + quem assiste). */
   clients: number;
@@ -36,8 +35,6 @@ export type HostListener = (view: View, info: HostInfo, state: GameState) => voi
 export interface HostOptions {
   transport: Transport;
   packs: Pack[];
-  /** Código da sala; sorteado se omitido. */
-  room?: string;
   random?: () => number;
   log?: (line: string) => void;
 }
@@ -51,12 +48,7 @@ interface Client {
 
 const CLIENT_ID = /^[A-Za-z0-9_-]{8,64}$/;
 
-export function randomRoom(random: () => number = Math.random): string {
-  return String(Math.floor(random() * 10000)).padStart(4, '0');
-}
-
 export class GameHost {
-  readonly room: string;
   private readonly transport: Transport;
   private readonly packs: Record<string, Pack>;
   private readonly packList: PackInfo[];
@@ -74,7 +66,6 @@ export class GameHost {
     this.packList = opts.packs.map(packInfo);
     this.random = opts.random ?? Math.random;
     this.log = opts.log ?? (() => {});
-    this.room = opts.room ?? randomRoom(this.random);
   }
 
   get state(): GameState {
@@ -89,7 +80,7 @@ export class GameHost {
       clients++;
       if (c.role === 'operator') operatorConnected = true;
     }
-    return {room: this.room, operatorConnected, clients};
+    return {operatorConnected, clients};
   }
 
   /** A TV desenha a partir daqui. Chama na hora com o estado atual. */
@@ -161,7 +152,6 @@ export class GameHost {
 
   private onHello(c: Client, msg: Extract<ClientMsg, {t: 'hello'}>): void {
     if (msg.v !== PROTOCOL_VERSION) return this.deny(c, 'Versão diferente da TV. Recarregue a página.');
-    if (String(msg.room) !== this.room) return this.deny(c, 'Código da sala errado. Escaneie o QR da TV de novo.');
     if (typeof msg.clientId !== 'string' || !CLIENT_ID.test(msg.clientId)) return this.deny(c, 'Identificação inválida.');
 
     const clientId = msg.clientId;

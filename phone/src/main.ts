@@ -39,22 +39,10 @@ let confirming: string | null = null;
 let confirmTimer: ReturnType<typeof setTimeout> | null = null;
 let localError: string | null = null;
 
-// ---------------------------------------------------------------- sala
+// ---------------------------------------------------------------- conexão (a página vem da própria TV)
 
-const params = new URLSearchParams(location.search);
-let room = (params.get('sala') ?? '').replace(/\D/g, '').slice(0, 4);
-let conn: Connection | null = null;
-
-function startConnection(code: string) {
-  room = code;
-  const url = new URL(location.href);
-  url.searchParams.set('sala', code);
-  history.replaceState(null, '', url);
-  conn = new Connection(code);
-  conn.onChange = render;
-  conn.start();
-  render();
-}
+const conn = new Connection();
+conn.onChange = render;
 
 // ---------------------------------------------------------------- utilidades de HTML
 
@@ -98,15 +86,11 @@ function phrase(v: View) {
 
 // ---------------------------------------------------------------- telas
 
-function screenCode(message = '') {
+function screenDenied(message: string) {
   return `<main class="center">
     <h1>Palavras</h1>
-    ${message ? `<p class="warn">${esc(message)}</p>` : ''}
-    <p>Digite o código de 4 números que aparece na TV, ou escaneie o QR code.</p>
-    <form data-form="code" class="code">
-      <input id="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="0000" value="">
-      <button class="primary">Entrar</button>
-    </form>
+    <p class="warn">${esc(message)}</p>
+    ${button('reload', 'Tentar de novo', 'primary')}
   </main>`;
 }
 
@@ -267,9 +251,8 @@ function screenViewer(v: View) {
 // ---------------------------------------------------------------- render
 
 function body(): string {
-  if (!room) return screenCode();
-  const s = conn!.state;
-  if (s.status === 'denied') return screenCode(s.deniedReason ?? 'A TV recusou a conexão.');
+  const s = conn.state;
+  if (s.status === 'denied') return screenDenied(s.deniedReason ?? 'A TV recusou a conexão.');
   if (!s.view || !s.role) return screenConnecting();
   const v = s.view;
   const busy = !!s.pending || s.status !== 'online';
@@ -296,14 +279,14 @@ function render() {
   // Menus <details> abertos continuam abertos (senão o 1º toque de uma confirmação fecha o menu).
   const openMenus = new Set([...document.querySelectorAll<HTMLDetailsElement>('details[data-key]')].filter(d => d.open).map(d => d.dataset.key));
 
-  const s = conn?.state;
+  const s = conn.state;
   const status =
-    s && room && s.status !== 'denied'
+    s.status !== 'denied'
       ? `<header><span class="dot ${s.status}"></span>${
-          s.status === 'online' ? `Sala ${esc(room)}` : s.status === 'offline' ? 'Reconectando…' : 'Conectando…'
+          s.status === 'online' ? 'Conectado à TV' : s.status === 'offline' ? 'Reconectando…' : 'Conectando…'
         }${s.role === 'operator' ? '<span class="role">operador</span>' : ''}</header>`
       : '';
-  const error = localError ?? s?.error;
+  const error = localError ?? s.error;
   app.innerHTML = status + body() + (error ? `<div class="toast">${esc(error)}</div>` : '');
   for (const d of document.querySelectorAll<HTMLDetailsElement>('details[data-key]')) if (openMenus.has(d.dataset.key)) d.open = true;
 
@@ -329,7 +312,7 @@ function flash(msg: string) {
 // ---------------------------------------------------------------- ações
 
 function send(cmd: Command) {
-  if (conn?.send(cmd)) navigator.vibrate?.(25);
+  if (conn.send(cmd)) navigator.vibrate?.(25);
 }
 
 function addPlayer() {
@@ -350,11 +333,6 @@ app.addEventListener('submit', e => {
   e.preventDefault();
   const form = (e.target as HTMLElement).dataset.form;
   if (form === 'add') addPlayer();
-  if (form === 'code') {
-    const code = (document.getElementById('code') as HTMLInputElement).value.replace(/\D/g, '');
-    if (code.length !== 4) return flash('O código tem 4 números.');
-    location.replace(`${location.pathname}?sala=${code}`); // recomeça limpo, com a sala nova
-  }
 });
 
 app.addEventListener('click', e => {
@@ -426,11 +404,11 @@ app.addEventListener('click', e => {
     case 'newGame':
       send({type: 'newGame'});
       break;
+    case 'reload':
+      location.reload();
+      break;
   }
 });
 
-if (room.length === 4) startConnection(room);
-else {
-  room = '';
-  render();
-}
+conn.start();
+render();
