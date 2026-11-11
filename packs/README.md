@@ -1,7 +1,22 @@
 # Pacotes de perguntas
 
 Cada arquivo `.json` desta pasta é um tema que aparece no celular na hora de montar a partida.
-Subpastas (como `originais/`) são ignoradas.
+Subpastas (como `originais/` e `modelo/`) são ignoradas.
+
+## Criar um tema novo
+
+1. Copie `modelo/tema.json` para esta pasta (`packs/`) com o nome do tema, por exemplo
+   `packs/filmes.json`.
+2. Troque `id` (único, sem espaço nem acento: `filmes`), `name` e `description`.
+3. Apague as perguntas de exemplo e escreva as suas, uma por bloco `{ "q": ..., "a": ... }`,
+   separadas por vírgula. Não há vírgula depois da última.
+4. Confira com `npm run packs` na raiz do projeto. Se houver problema, ele mostra o arquivo e o
+   número da pergunta.
+5. `bash tools/tv.sh deploy` leva o tema novo para a TV.
+
+No VS Code, a linha `"$schema"` do modelo marca os erros enquanto você digita: frase com mais
+de 20 palavras, campo faltando, dificuldade escrita errado. Passar o mouse sobre um campo mostra
+a explicação dele. Copiado para `packs/`, o caminho `./modelo/tema.schema.json` já está certo.
 
 ```json
 {

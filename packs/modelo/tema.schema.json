@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Tema de perguntas do Palavras",
+  "description": "Um arquivo por tema, em packs/. A TV esconde a frase (q) palavra por palavra; a resposta (a) só o operador vê.",
+  "type": "object",
+  "required": ["id", "name", "questions"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {
+      "description": "Identificador único entre todos os temas: letras minúsculas, números e hífen (ex.: filmes-anos-90).",
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "description": "Nome que aparece no celular na hora de escolher o tema.",
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "description": "Opcional: uma linha curta embaixo do nome.",
+      "type": "string"
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["q", "a"],
+        "additionalProperties": false,
+        "properties": {
+          "q": {
+            "description": "A frase escondida na TV: de 3 a 20 palavras separadas por espaço (a pontuação fica junto da palavra). A rodada vale o número de palavras.",
+            "type": "string",
+            "pattern": "^\s*\S+(\s+\S+){2,19}\s*$"
+          },
+          "a": {
+            "description": "A resposta certa, que só o operador vê durante a rodada.",
+            "type": "string",
+            "minLength": 1
+          },
+          "difficulty": {
+            "description": "Opcional.",
+            "enum": ["facil", "medio", "dificil"]
+          }
+        }
+      }
+    }
+  }
+}

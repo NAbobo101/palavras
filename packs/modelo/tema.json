@@ -1,0 +1,27 @@
+{
+  "$schema": "./modelo/tema.schema.json",
+  "id": "meu-tema",
+  "name": "Meu tema",
+  "description": "Uma linha curta que aparece no celular embaixo do nome",
+  "questions": [
+    {
+      "q": "Este animal listrado em preto e branco vive nas savanas da África",
+      "a": "Zebra",
+      "difficulty": "facil"
+    },
+    {
+      "q": "Inaugurada em 1960, esta cidade planejada substituiu o Rio de Janeiro como capital do país",
+      "a": "Brasília",
+      "difficulty": "medio"
+    },
+    {
+      "q": "Este matemático grego teria gritado eureka ao entender o empuxo dentro de uma banheira",
+      "a": "Arquimedes",
+      "difficulty": "dificil"
+    },
+    {
+      "q": "A dificuldade é opcional: esta pergunta não tem o campo",
+      "a": "Exemplo sem dificuldade"
+    }
+  ]
+}

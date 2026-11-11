@@ -14,7 +14,8 @@
     "dev": "node devhost/server.ts",
     "phone:build": "vite build phone",
     "phone:watch": "vite build phone --watch",
-    "tv:sim": "vite --config tv/websim/vite.config.ts"
+    "tv:sim": "vite --config tv/websim/vite.config.ts",
+    "packs": "node tools/gen-packs.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
