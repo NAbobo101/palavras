@@ -32,6 +32,8 @@ public:
   void closeConn(int connId);
   /** Texto servido em GET /diag. */
   void setDiag(const std::string& text);
+  /** {"rssKb","hwmKb","vszKb","threads","fds","conns","ws"} do processo. */
+  std::string memStats();
 
   static std::string addresses();
   static std::string diag(const std::string& path);

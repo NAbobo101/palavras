@@ -21,6 +21,11 @@ HostServer::HostServer() : slot_(std::make_shared<ListenerSlot>()) {
 
 HostServer::~HostServer() noexcept {
   try {
+    // Threads de conexão podem viver um pouco mais: que não chamem o JS que está acabando.
+    {
+      std::lock_guard<std::mutex> lk(slot_->mu);
+      slot_->cb.reset();
+    }
     server_->stop();
   } catch (...) {
   }
@@ -51,6 +56,8 @@ void HostServer::closeConn(double connId) { server_->closeConn(static_cast<int>(
 std::string HostServer::getAddresses() { return palavras::WsServer::addresses(); }
 
 void HostServer::setDiag(std::string text) { server_->setDiag(text); }
+
+std::string HostServer::memStats() { return server_->memStats(); }
 
 std::string HostServer::diag(std::string path) { return palavras::WsServer::diag(path); }
 

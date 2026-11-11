@@ -42,6 +42,7 @@ public:
   virtual void closeConn(double connId) = 0;
   virtual std::string getAddresses() = 0;
   virtual void setDiag(std::string text) = 0;
+  virtual std::string memStats() = 0;
   virtual std::string diag(std::string path) = 0;
 };
 

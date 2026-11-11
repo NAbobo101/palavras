@@ -27,6 +27,8 @@ export interface HostServer extends KeplerTurboModule {
   getAddresses: () => string;
   /** Texto servido em GET /diag (o app publica ali o log e o estado, para depuração pela rede). */
   setDiag: (text: string) => void;
+  /** JSON com memória e recursos do processo: rssKb, hwmKb, vszKb, threads, fds, conns, ws. */
+  memStats: () => string;
   /** Diagnóstico: lista um diretório do aparelho e informa o diretório atual. */
   diag: (path: string) => string;
 }

@@ -29,6 +29,7 @@ public:
   void closeConn(double connId) override;
   std::string getAddresses() override;
   void setDiag(std::string text) override;
+  std::string memStats() override;
   std::string diag(std::string path) override;
 
 private:

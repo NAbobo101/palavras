@@ -1,6 +1,7 @@
 // Escolhe a tela pela fase da partida. A TV não tem interação: só mostra.
 import React, {useEffect, useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
+import {ErrorBoundary} from './components/ErrorBoundary';
 import {QrCode} from './components/QrCode';
 import {GameEnd} from './screens/GameEnd';
 import {Lobby} from './screens/Lobby';
@@ -43,10 +44,12 @@ export function App({source}: {source: GameSource}) {
   const v = snap.view;
   return (
     <View style={styles.root}>
-      {v.phase === 'lobby' && <Lobby snap={snap} />}
-      {(v.phase === 'choosing' || v.phase === 'guessing' || v.phase === 'roundEnd') && <RoundScreen v={v} />}
-      {v.phase === 'gameEnd' && <GameEnd players={v.players} />}
-      {lost && <Reconnect url={snap.joinUrl} />}
+      <ErrorBoundary>
+        {v.phase === 'lobby' && <Lobby snap={snap} />}
+        {(v.phase === 'choosing' || v.phase === 'guessing' || v.phase === 'roundEnd') && <RoundScreen v={v} />}
+        {v.phase === 'gameEnd' && <GameEnd players={v.players} />}
+        {lost && <Reconnect url={snap.joinUrl} />}
+      </ErrorBoundary>
     </View>
   );
 }

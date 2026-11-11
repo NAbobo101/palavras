@@ -28,6 +28,7 @@ void HostServerSpec::aggregateMethods(MethodAggregator<KeplerTurboModule>& metho
   methodAggregator.addMethod("closeConn", &HostServerSpec::closeConn);
   methodAggregator.addMethod("getAddresses", &HostServerSpec::getAddresses);
   methodAggregator.addMethod("setDiag", &HostServerSpec::setDiag);
+  methodAggregator.addMethod("memStats", &HostServerSpec::memStats);
   methodAggregator.addMethod("diag", &HostServerSpec::diag);
 }
 

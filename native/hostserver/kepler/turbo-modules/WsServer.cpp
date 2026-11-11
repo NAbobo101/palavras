@@ -7,6 +7,7 @@
 #include <net/if.h>
 #include <netinet/in.h>
 #include <netinet/tcp.h>
+#include <poll.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/time.h>
@@ -17,6 +18,7 @@
 #include <condition_variable>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <sstream>
@@ -30,6 +32,15 @@ constexpr uint64_t kMaxMessage = 256 * 1024;
 constexpr size_t kMaxFile = 8 * 1024 * 1024;
 constexpr int kPingSeconds = 15;
 constexpr int kHeaderTimeoutSeconds = 10;
+// Sem nenhum quadro (nem o pong do ping de 15 s) por esse tempo: o celular sumiu.
+constexpr int kIdleSeconds = 40;
+// Quanto um envio pelo WebSocket pode esperar o buffer do socket. Ele roda no thread do JS:
+// esperar sem limite congelaria o app inteiro por causa de um celular que parou de ler.
+constexpr int kSendWaitMs = 250;
+// Envio de arquivo (thread da conexão): desiste de cliente parado.
+constexpr int kHttpSendTimeoutSeconds = 10;
+// Uma thread por conexão num processo de 32 bits: limite bem acima do uso (1 a 3 celulares).
+constexpr size_t kMaxConns = 32;
 
 // ---------------------------------------------------------------- SHA-1 e base64 (handshake)
 
@@ -163,6 +174,26 @@ bool writeAll(int fd, const char* p, size_t n) {
   return true;
 }
 
+// Como writeAll, mas nunca espera mais que kSendWaitMs no total pelo buffer do socket.
+bool writeAllBounded(int fd, const char* p, size_t n) {
+  const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(kSendWaitMs);
+  while (n > 0) {
+    const ssize_t w = ::send(fd, p, n, MSG_NOSIGNAL | MSG_DONTWAIT);
+    if (w >= 0) {
+      p += w;
+      n -= static_cast<size_t>(w);
+      continue;
+    }
+    if (errno == EINTR) continue;
+    if (errno != EAGAIN && errno != EWOULDBLOCK) return false;
+    const auto left = std::chrono::duration_cast<std::chrono::milliseconds>(deadline - std::chrono::steady_clock::now()).count();
+    if (left <= 0) return false;
+    pollfd pf{fd, POLLOUT, 0};
+    if (::poll(&pf, 1, static_cast<int>(left)) < 0 && errno != EINTR) return false;
+  }
+  return true;
+}
+
 const char* mimeFor(const std::string& path) {
   const auto dot = path.rfind('.');
   const std::string ext = dot == std::string::npos ? "" : lower(path.substr(dot + 1));
@@ -249,9 +280,10 @@ bool sendFrame(Conn& c, uint8_t op, const std::string& payload) {
     h.push_back(static_cast<char>(127));
     for (int i = 7; i >= 0; --i) h.push_back(static_cast<char>((n >> (i * 8)) & 0xff));
   }
+  h += payload;  // um send só: menos chance de quadro pela metade
   std::lock_guard<std::mutex> lk(c.wmu);
   if (c.closed) return false;
-  return writeAll(c.fd, h.data(), h.size()) && writeAll(c.fd, payload.data(), payload.size());
+  return writeAllBounded(c.fd, h.data(), h.size());
 }
 
 // Acorda a thread da conexão; quem fecha o fd é só ela.
@@ -264,6 +296,12 @@ void setRecvTimeout(int fd, int seconds) {
   timeval tv{};
   tv.tv_sec = seconds;
   ::setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
+}
+
+void setSendTimeout(int fd, int seconds) {
+  timeval tv{};
+  tv.tv_sec = seconds;
+  ::setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof tv);
 }
 
 }  // namespace
@@ -302,6 +340,41 @@ struct WsServer::State {
 
 namespace {
 
+// Memória e recursos do processo (para os testes longos): /proc/self/status e /proc/self/fd.
+std::string memJson(WsServer::State& st) {
+  long rss = -1, hwm = -1, vsz = -1, threads = -1;
+  std::ifstream f("/proc/self/status");
+  std::string line;
+  while (std::getline(f, line)) {
+    auto num = [&](const char* key, long& out) {
+      const size_t n = std::strlen(key);
+      if (line.compare(0, n, key) == 0) out = std::strtol(line.c_str() + n, nullptr, 10);
+    };
+    num("VmRSS:", rss);
+    num("VmHWM:", hwm);
+    num("VmSize:", vsz);
+    num("Threads:", threads);
+  }
+  int fds = 0;
+  if (DIR* d = ::opendir("/proc/self/fd")) {
+    while (dirent* e = ::readdir(d))
+      if (e->d_name[0] != '.') ++fds;
+    ::closedir(d);
+  }
+  int total = 0, ws = 0;
+  {
+    std::lock_guard<std::mutex> lk(st.mu);
+    for (auto& kv : st.conns) {
+      ++total;
+      if (kv.second->isWs) ++ws;
+    }
+  }
+  std::ostringstream o;
+  o << "{\"rssKb\":" << rss << ",\"hwmKb\":" << hwm << ",\"vszKb\":" << vsz << ",\"threads\":" << threads
+    << ",\"fds\":" << fds << ",\"conns\":" << total << ",\"ws\":" << ws << "}";
+  return o.str();
+}
+
 void sendHttp(Conn& c, int status, const char* reason, const char* type, const std::string& body,
               bool headOnly) {
   std::ostringstream h;
@@ -325,16 +398,8 @@ int serveHttp(const std::shared_ptr<WsServer::State>& st, Conn& c, const std::st
   }
   std::string path = target.substr(0, target.find('?'));
   if (path == "/status") {
-    int total = 0, ws = 0;
-    {
-      std::lock_guard<std::mutex> lk(st->mu);
-      for (auto& kv : st->conns) {
-        ++total;
-        if (kv.second->isWs) ++ws;
-      }
-    }
     std::ostringstream b;
-    b << "{\"conns\":" << total << ",\"ws\":" << ws << ",\"root\":" << jsonStr(st->root) << "}\n";
+    b << "{\"mem\":" << memJson(*st) << ",\"root\":" << jsonStr(st->root) << "}\n";
     sendHttp(c, 200, "OK", "application/json", b.str(), head);
     return 200;
   }
@@ -423,7 +488,7 @@ void wsLoop(const std::shared_ptr<WsServer::State>& st, Conn& c, Reader& r) {
   }
 }
 
-void handleConn(std::shared_ptr<WsServer::State> st, std::shared_ptr<Conn> c) {
+void serveConn(const std::shared_ptr<WsServer::State>& st, const std::shared_ptr<Conn>& c) {
   Reader r{c->fd, {}};
   setRecvTimeout(c->fd, kHeaderTimeoutSeconds);
 
@@ -466,7 +531,9 @@ void handleConn(std::shared_ptr<WsServer::State> st, std::shared_ptr<Conn> c) {
         ok = writeAll(c->fd, resp.data(), resp.size());
       }
       if (ok) {
-        setRecvTimeout(c->fd, 0);  // conexão de jogo fica parada por minutos
+        // A conexão de jogo fica minutos sem comando, mas o navegador responde o ping de 15 s
+        // sozinho: 40 s sem nada quer dizer celular sumido (tela travada, fora do Wi-Fi).
+        setRecvTimeout(c->fd, kIdleSeconds);
         c->isWs = true;
         st->emit("{\"type\":\"open\",\"id\":" + std::to_string(c->id) + ",\"path\":" + jsonStr(target) +
                  ",\"addr\":" + jsonStr(c->addr) + "}");
@@ -479,7 +546,14 @@ void handleConn(std::shared_ptr<WsServer::State> st, std::shared_ptr<Conn> c) {
                ",\"addr\":" + jsonStr(c->addr) + "}");
     }
   }
+}
 
+// Exceção numa thread solta (bad_alloc, por exemplo) chamaria std::terminate e derrubaria o app.
+void handleConn(std::shared_ptr<WsServer::State> st, std::shared_ptr<Conn> c) {
+  try {
+    serveConn(st, c);
+  } catch (...) {
+  }
   {
     std::lock_guard<std::mutex> lk(c->wmu);
     c->closed = true;
@@ -490,6 +564,7 @@ void handleConn(std::shared_ptr<WsServer::State> st, std::shared_ptr<Conn> c) {
 }
 
 void acceptLoop(std::shared_ptr<WsServer::State> st) {
+  auto lastRefusal = std::chrono::steady_clock::time_point{};
   while (st->running) {
     sockaddr_in a{};
     socklen_t len = sizeof a;
@@ -501,20 +576,45 @@ void acceptLoop(std::shared_ptr<WsServer::State> st) {
       std::this_thread::sleep_for(std::chrono::milliseconds(200));
       continue;
     }
-    int one = 1;
-    ::setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);
-    ::setsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, &one, sizeof one);
-    auto c = std::make_shared<Conn>();
-    c->fd = fd;
-    char ip[INET_ADDRSTRLEN] = {0};
-    ::inet_ntop(AF_INET, &a.sin_addr, ip, sizeof ip);
-    c->addr = ip;
-    {
-      std::lock_guard<std::mutex> lk(st->mu);
-      c->id = st->nextId++;
-      st->conns[c->id] = c;
+    try {
+      size_t open;
+      {
+        std::lock_guard<std::mutex> lk(st->mu);
+        open = st->conns.size();
+      }
+      if (open >= kMaxConns) {
+        ::close(fd);
+        const auto t = std::chrono::steady_clock::now();
+        if (t - lastRefusal > std::chrono::seconds(10)) {
+          lastRefusal = t;
+          st->emit("{\"type\":\"error\",\"msg\":\"conexões demais abertas; recusando novas\"}");
+        }
+        continue;
+      }
+      int one = 1;
+      ::setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);
+      ::setsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, &one, sizeof one);
+      setSendTimeout(fd, kHttpSendTimeoutSeconds);
+      auto c = std::make_shared<Conn>();
+      c->fd = fd;
+      char ip[INET_ADDRSTRLEN] = {0};
+      ::inet_ntop(AF_INET, &a.sin_addr, ip, sizeof ip);
+      c->addr = ip;
+      {
+        std::lock_guard<std::mutex> lk(st->mu);
+        c->id = st->nextId++;
+        st->conns[c->id] = c;
+      }
+      try {
+        std::thread(handleConn, st, c).detach();
+      } catch (...) {
+        // Sem thread (memória ou limite do sistema): desiste desta conexão, o app continua.
+        ::close(fd);
+        std::lock_guard<std::mutex> lk(st->mu);
+        st->conns.erase(c->id);
+      }
+    } catch (...) {
     }
-    std::thread(handleConn, st, c).detach();
   }
 }
 
@@ -530,8 +630,12 @@ void pingLoop(std::shared_ptr<WsServer::State> st) {
       for (auto& kv : st->conns)
         if (kv.second->isWs) list.push_back(kv.second);
     }
-    for (auto& c : list)
-      if (!sendFrame(*c, 0x9, "")) shutdownConn(*c);
+    for (auto& c : list) {
+      try {
+        if (!sendFrame(*c, 0x9, "")) shutdownConn(*c);
+      } catch (...) {
+      }
+    }
   }
 }
 
@@ -595,7 +699,10 @@ bool WsServer::send(int connId, const std::string& text) {
   auto c = state_->find(connId);
   if (!c || !c->isWs) return false;
   if (sendFrame(*c, 0x1, text)) return true;
+  // Buffer cheio por kSendWaitMs (celular parou de ler) ou socket morto: derruba. O celular
+  // reconecta e recebe o estado inteiro de novo.
   shutdownConn(*c);
+  state_->emit("{\"type\":\"error\",\"msg\":\"#" + std::to_string(connId) + " não recebe; desconectado\"}");
   return false;
 }
 
@@ -605,6 +712,8 @@ void WsServer::closeConn(int connId) {
   if (c->isWs) sendFrame(*c, 0x8, std::string("\x03\xe8", 2));  // 1000 = normal
   shutdownConn(*c);
 }
+
+std::string WsServer::memStats() { return memJson(*state_); }
 
 void WsServer::setDiag(const std::string& text) {
   std::lock_guard<std::mutex> lk(state_->diagMu);

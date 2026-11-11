@@ -183,3 +183,33 @@ test('mensagens estranhas não derrubam nada', () => {
   t.host.handleEvent({type: 'http', path: '/', status: 200});
   assert.equal(t.host.state.phase, 'lobby');
 });
+
+test('payload hostil (toString/valueOf que não são função) não lança nem muda o estado', () => {
+  const logs: string[] = [];
+  const host = new GameHost({packs: [pack], log: l => logs.push(l), transport: {send: () => true, close() {}}});
+  host.handleEvent({type: 'open', id: 1});
+  const hostile = [
+    {t: 'hello', v: PROTOCOL_VERSION, clientId: {toString: 1}},
+    {t: 'hello', v: PROTOCOL_VERSION, clientId: 'celular-aaaa'},
+    {t: 'cmd', seq: 1, cmd: {type: 'setup', players: [{toString: 1}, 'Bia'], packId: 'teste'}},
+    {t: 'cmd', seq: 2, cmd: {type: 'setup', players: ['Ana', 'Bia'], packId: {toString: 1}, rounds: {valueOf: 1}}},
+    {t: 'cmd', seq: 3, cmd: {type: 'setup', players: 'Ana', packId: 'teste'}},
+    {t: 'cmd', seq: 4, cmd: {type: 'reveal', index: '3'}},
+    {t: 'cmd', seq: {valueOf: 1}, cmd: {type: 'newGame'}},
+  ];
+  for (const m of hostile) assert.doesNotThrow(() => host.handleEvent({type: 'msg', id: 1, data: JSON.stringify(m)}));
+  assert.equal(host.state.phase, 'lobby');
+  assert.ok(logs.some(l => l.startsWith('erro tratando evento')), 'o erro fica no log');
+});
+
+test('transporte que falha (celular que não recebe) não quebra o anfitrião', () => {
+  let fail = false;
+  const host = new GameHost({packs: [pack], transport: {send: () => !fail, close() {}}});
+  host.handleEvent({type: 'open', id: 1});
+  host.handleEvent({type: 'msg', id: 1, data: JSON.stringify({t: 'hello', v: PROTOCOL_VERSION, clientId: 'celular-aaaa'})});
+  fail = true;
+  host.handleEvent({type: 'msg', id: 1, data: JSON.stringify({t: 'cmd', seq: 1, cmd: START})});
+  assert.equal(host.state.phase, 'choosing');
+  host.handleEvent({type: 'close', id: 1});
+  assert.deepEqual(host.info(), {operatorConnected: false, clients: 0});
+});

@@ -2,13 +2,16 @@
 // então as linhas ficam num buffer que o servidor nativo publica em GET /diag:
 //   curl http://<ip-da-tv>:8090/diag
 const MAX_LINES = 400;
+/** Uma pilha de erro enorme não ocupa a memória do log inteiro. */
+const MAX_LINE = 2000;
 const lines: string[] = [];
 let sink: ((text: string) => void) | null = null;
 let header: () => string = () => '';
 let timer: ReturnType<typeof setTimeout> | null = null;
 
 export function say(line: string): void {
-  lines.push(`${new Date().toISOString().slice(11, 19)} ${line}`);
+  const text = line.length > MAX_LINE ? line.slice(0, MAX_LINE) + ' …' : line;
+  lines.push(`${new Date().toISOString().slice(11, 19)} ${text}`);
   if (lines.length > MAX_LINES) lines.shift();
   flushSoon();
 }
@@ -17,6 +20,11 @@ export function say(line: string): void {
 export function setLogSink(fn: (text: string) => void, summary: () => string): void {
   sink = fn;
   header = summary;
+  flushSoon();
+}
+
+/** Republica o /diag (o cabeçalho tem a memória, que muda sem nenhuma linha nova). */
+export function refreshDiag(): void {
   flushSoon();
 }
 

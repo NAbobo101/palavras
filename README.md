@@ -58,6 +58,18 @@ bash tools/tv.sh shot nome    # captura a tela da TV em tools/shots/
 bash tools/tv.sh diag         # log e estado do app: http://<ip-da-tv>:8090/diag
 ```
 
+Testes longos e de robustez contra a TV (o PC faz o papel do celular). A memória do processo
+fica em `GET /status` e no cabeçalho do `/diag`:
+
+```bash
+node tools/soak.mjs play  --host <ip-da-tv> --cmds 3000 --csv tools/shots/soak.csv  # partidas em laço
+node tools/soak.mjs play  --host <ip-da-tv> --cmds 1400 --pace 1500                 # ritmo de gente
+node tools/soak.mjs churn --host <ip-da-tv>   # 500 WS + 2000 GETs + rajada de 40 conexões
+node tools/soak.mjs stall --host <ip-da-tv>   # espectador que para de ler
+node tools/soak.mjs ghost --host <ip-da-tv>   # operador que some sem fechar
+node tools/soak.mjs bad   --host <ip-da-tv>   # mensagens malformadas
+```
+
 Depois de editar `packs/`, um `deploy` leva os temas novos para a TV (o `sync` gera
 `tv/src/packsIndex.ts` e recusa pacote com problema).
 
@@ -69,6 +81,18 @@ Depois de editar `packs/`, um `deploy` leva os temas novos para a TV (o `sync` g
   voltar, mediana de 35 ms, máximo de 90 ms em 144 comandos seguidos.
 - A pasta `tv/assets/` do projeto vira `/pkg/assets/` no aparelho (a página do celular fica em
   `/pkg/assets/www`).
+- **Chamar o player de som prende o thread do JS.** Trocar o `src` de um `AudioPlayer` prendia
+  ~200 ms. Com efeitos em rajada, o sistema matou o app por "AppNotResponding" (pilha no
+  `libkepler_media_player`). Agora há um player por efeito, carregado uma vez (tocar = voltar ao
+  começo + `play()`, até 11 ms), um efeito por vez, com 350 ms de intervalo. Custo: +10 MB e +46
+  threads.
+- **Redesenhar a cada estado numa rajada também derruba** ("AppNotResponding" no JS do
+  react-native-kepler com ~40 comandos/s). A TV redesenha no máximo a cada 150 ms.
+- **Memória não cresce com o tempo de jogo.** O app abre com ~106 MB de RSS. Nas primeiras
+  centenas de jogadas sobe até ~187 MB (aquecimento do Hermes e dos players) e depois para.
+  - Em 36 min no ritmo de gente (1400 comandos, 38 partidas, 1277 efeitos), terminou em 170 MB.
+  - Threads (89–90) e arquivos abertos (71) ficaram constantes; o heap do JS voltou a 8 MB.
+  - Zero falhas, latência mediana de 27 ms.
 - **O player nativo recusa `http://` até no loopback** ("Invalid or insecure URI scheme" no log
   `MEDIA_PLAYERV2`), e o `play()` fica pendurado sem erro no JS. A liberação é
   `[network-traffic-policy.cleartext] allowed-domains` no manifest; o nome da seção só aparece nas

@@ -102,7 +102,19 @@ export class GameHost {
     return r;
   }
 
+  /**
+   * Evento do servidor nativo. Nunca lança: na TV, uma exceção aqui vira erro fatal do JS e
+   * derruba o app (medido: `players: [{"toString": 1}]` derrubava o devhost).
+   */
   handleEvent(raw: HostEvent | string): void {
+    try {
+      this.dispatch(raw);
+    } catch (e) {
+      this.log(`erro tratando evento: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+
+  private dispatch(raw: HostEvent | string): void {
     let ev: HostEvent;
     try {
       ev = typeof raw === 'string' ? JSON.parse(raw) : raw;

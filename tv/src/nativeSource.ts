@@ -5,10 +5,18 @@ import {PORT} from '../../shared/protocol.ts';
 import type {View} from '../../shared/game.ts';
 import type {HostInfo} from '../../shared/host.ts';
 import {PACKS} from './packsIndex';
-import {say, setLogSink} from './log';
-import {playSfx, setSoundBase, warmUpSound} from './sound';
+import {refreshDiag, say, setLogSink} from './log';
+import {playSfx, setSoundBase, soundStats, warmUpSound} from './sound';
 import {sfxFor} from '../../shared/sfx.ts';
 import type {GameSource} from './source';
+
+/**
+ * Intervalo mínimo entre dois redesenhos da TV. Medido (11/11): com comandos a cada ~25 ms, a TV
+ * redesenhava e animava o tabuleiro a cada estado, o thread do JS nunca ficava ocioso e o sistema
+ * matava o app em ~8 s ("AppNotResponding"). No jogo normal os comandos vêm a segundos de
+ * distância e o redesenho sai na hora; numa rajada, sai o estado mais novo a cada 150 ms.
+ */
+const MIN_FRAME_MS = 150;
 
 /** Onde o pacote do app guarda a página do celular (pasta assets/www do projeto). */
 const WWW_ROOT = '/pkg/assets/www';
@@ -21,6 +29,23 @@ export function pickAddress(list: string): string {
     .filter(p => p.length === 2 && p[1]);
   const best = pairs.find(([n]) => n.startsWith('wlan')) ?? pairs.find(([n]) => n.startsWith('eth')) ?? pairs[0];
   return best ? best[1] : '';
+}
+
+/** Memória do Hermes (MB), se o runtime expõe. */
+function jsHeap(): Record<string, number> | null {
+  const h = (globalThis as unknown as {HermesInternal?: {getInstrumentedStats?: () => Record<string, number>}}).HermesInternal;
+  const st = h?.getInstrumentedStats?.();
+  if (!st) return null;
+  const mb = (n: number | undefined) => Math.round(((n ?? 0) / 1048576) * 100) / 100;
+  return {heapMb: mb(st.js_heapSize), allocMb: mb(st.js_allocatedBytes), gcs: st.js_numGCs ?? 0};
+}
+
+function safeJson(fn: () => string): unknown {
+  try {
+    return JSON.parse(fn());
+  } catch (e) {
+    return String(e);
+  }
 }
 
 export function createNativeSource(): GameSource {
@@ -42,9 +67,22 @@ export function createNativeSource(): GameSource {
       let ip = pickAddress(HostServer.getAddresses());
       say(`endereço: ${ip || '(sem rede)'}`);
       let last: {view: View; info: HostInfo} | null = null;
+      let lastPaint = 0;
+      let paintTimer: ReturnType<typeof setTimeout> | null = null;
+      let coalesced = 0;
 
       const emit = () => {
         if (!last) return;
+        const wait = lastPaint + MIN_FRAME_MS - Date.now();
+        if (wait > 0) {
+          coalesced++;
+          paintTimer ??= setTimeout(() => {
+            paintTimer = null;
+            emit();
+          }, wait);
+          return;
+        }
+        lastPaint = Date.now();
         const error = startError
           ? `Não foi possível abrir a porta ${PORT}: ${startError}`
           : ip
@@ -61,12 +99,13 @@ export function createNativeSource(): GameSource {
         const sfx = sfxFor(last?.view ?? null, view);
         last = {view, info};
         emit();
-        if (sfx) void playSfx(sfx);
+        if (sfx) playSfx(sfx);
       });
 
       // O roteador pode trocar o IP da TV com o app aberto: o QR acompanha.
       const timer = setInterval(() => {
         const now = pickAddress(HostServer.getAddresses());
+        refreshDiag(); // memória atualizada no /diag mesmo sem jogo
         if (now !== ip) {
           ip = now;
           say(`endereço mudou: ${ip || '(sem rede)'}`);
@@ -84,11 +123,16 @@ export function createNativeSource(): GameSource {
             ...host.info(),
             jogadores: host.state.players,
             pacotes: PACKS.length,
+            mem: safeJson(() => HostServer.memStats()),
+            js: jsHeap(),
+            som: soundStats(),
+            redesenhosAgrupados: coalesced,
           }),
       );
 
       return () => {
         clearInterval(timer);
+        if (paintTimer) clearTimeout(paintTimer);
         unsubscribe();
         HostServer.stop();
       };
