@@ -13,11 +13,19 @@
     "check": "npm run typecheck && npm test",
     "dev": "node devhost/server.ts",
     "phone:build": "vite build phone",
-    "phone:watch": "vite build phone --watch"
+    "phone:watch": "vite build phone --watch",
+    "tv:sim": "vite --config tv/websim/vite.config.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "@types/ws": "^8.5.13",
+    "@vitejs/plugin-react": "^4.7.0",
+    "qrcode-generator": "^1.4.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-native-web": "^0.21.2",
     "typescript": "~5.8.3",
     "vite": "^6.4.6",
     "ws": "^8.18.0"

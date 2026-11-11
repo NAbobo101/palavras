@@ -1,0 +1,36 @@
+{
+  "name": "@amazon-devices/palavras",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "clean": "rm -rf node_modules buildinfo.json dist build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build:release": "react-native build-vega --build-type Release",
+    "build:debug": "react-native build-vega --build-type Debug"
+  },
+  "dependencies": {
+    "@amazon-devices/hostserver": "file:../native/hostserver/amazon-devices-hostserver-0.1.0.tgz",
+    "@amazon-devices/keplerscript-turbomodule-api": "1.2.5",
+    "@amazon-devices/react-native-kepler": "~4.0.0",
+    "qrcode-generator": "1.4.4",
+    "react": "19.2.0",
+    "react-native": "0.83.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@amazon-devices/kepler-cli-platform": "^0",
+    "@react-native-community/cli": "20.0.0",
+    "@react-native/babel-preset": "0.83.0",
+    "@react-native/metro-config": "0.83.0",
+    "@react-native/typescript-config": "0.83.0",
+    "@types/react": "^19.2.0",
+    "typescript": "5.8.3"
+  },
+  "kepler": {
+    "projectType": "application",
+    "appName": "palavras",
+    "targets": ["tv"]
+  }
+}

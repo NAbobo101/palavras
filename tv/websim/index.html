@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Palavras · simulador da TV</title>
+    <style>
+      html, body { margin: 0; background: #000; overflow: hidden; font-family: system-ui, sans-serif; }
+      /* O quadro de 960x540 é escalado com transform: o #root precisa da janela inteira, senão o
+         overflow do body corta a parte que a escala aumentou. */
+      #root { display: flex; width: 100vw; height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

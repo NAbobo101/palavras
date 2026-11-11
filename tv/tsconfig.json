@@ -1,0 +1,19 @@
+{
+  // Autocontido (sem "extends"): o simulador no Windows (Vite/esbuild) lê este arquivo, e lá não
+  // existe @react-native/typescript-config. No contêiner, `npm run typecheck` usa o mesmo.
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2022"],
+    "jsx": "react-native",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "types": ["@amazon-devices/react-native-kepler"]
+  },
+  "include": ["src", "../shared"]
+}

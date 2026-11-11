@@ -4,3 +4,9 @@ build/
 *.vpkg
 *.tgz
 .vite/
+
+# Gerados no build da TV
+tv/src/packsIndex.ts
+tv/assets/www/
+native/hostserver/kepler/turbo-modules/*.bak
+tools/shots/
