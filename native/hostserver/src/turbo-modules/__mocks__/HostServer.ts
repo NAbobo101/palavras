@@ -9,5 +9,6 @@ export default {
   send: (_id: number, _text: string) => true,
   closeConn: (_id: number) => {},
   getAddresses: () => 'wlan0=127.0.0.1',
+  setDiag: (_text: string) => {},
   diag: (_path: string) => '',
 };
