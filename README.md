@@ -1,109 +1,86 @@
 # Palavras
 
-Jogo de festa para a TV. Uma frase fica escondida palavra por palavra. Na sua vez, cada jogador
-pede uma palavra pelo número e, logo em seguida, tenta adivinhar a resposta. Quanto menos palavras
-reveladas, mais pontos.
+A party game for the TV ("palavras" is Portuguese for "words"). A sentence is hidden word by word. On their turn, each player asks for a word by its number and then tries to guess the answer. The fewer words revealed, the more points.
 
-- **A TV (Fire TV Stick, Vega OS) é o centro.** Ela mostra o tabuleiro e é o servidor da partida.
-- **O celular é o controle.** Escaneie o QR code da TV e a página abre no navegador, sem instalar
-  nada. A resposta certa aparece só no celular de quem conduz o jogo (o operador).
+- **The TV (Fire TV Stick, Vega OS) is the hub.** It shows the board and is the game server.
+- **The phone is the controller.** Scan the QR code on the TV and the page opens in the browser, with nothing to install. The correct answer only shows on the phone of whoever runs the game (the operator).
 
-## Como se joga
+The game content (themes and questions) is in Brazilian Portuguese.
 
-1. Abra o app **Palavras** na TV e escaneie o QR code com o celular (mesmo Wi-Fi).
-2. No celular: nomes dos jogadores (na ordem de jogo), tema e número de rodadas.
-3. Na vez de cada um, o jogador diz um número; o operador toca nesse número; a TV vira a carta.
-4. O jogador fala o palpite em voz alta. O operador vê a resposta e toca **Acertou** ou **Errou**.
-   - **Acertou:** ganha o valor atual. A rodada vale o número de palavras da frase, e cada palavra
-     revelada depois da primeira tira 1 ponto.
-   - **Errou:** a vez passa e o valor cai 1. Errou com todas as palavras à mostra: ninguém pontua.
-5. Depois da última rodada, a TV mostra a classificação.
+## How to play
 
-**Modo "A TV confere"** (escolhido no celular, em "Quem confere o palpite"): o operador não vê a
-frase nem a resposta, então também pode jogar. Ele digita o que cada jogador respondeu e a TV diz se
-acertou. Acerta quem tiver mais da metade das palavras importantes da resposta, em qualquer ordem;
-acento, maiúscula, pontuação e artigos/preposições não contam. "Pedro Cabral" acerta "Pedro Álvares
-Cabral"; "Mar" não acerta "Mar Morto"; palavra que não está na resposta derruba o palpite (não dá
-para chutar uma lista). Regra em `shared/match.ts`. "Passar a vez" conta como erro sem palpite.
+1. Open the **Palavras** app on the TV and scan the QR code with your phone (same Wi-Fi).
+2. On the phone: player names (in turn order), theme and number of rounds.
+3. On each turn, the player says a number; the operator taps that number; the TV flips the card.
+4. The player says their guess out loud. The operator sees the answer and taps **Correct** or **Wrong**.
+   - **Correct:** the player earns the current value. A round is worth the number of words in the sentence, and each word revealed after the first one takes away 1 point.
+   - **Wrong:** the turn passes and the value drops by 1. A wrong guess with every word showing: nobody scores.
+5. After the last round, the TV shows the standings.
 
-Quem escanear o QR com a partida em andamento só assiste e não vê a resposta. Se o celular do
-operador cair, a TV mostra um QR no canto e o primeiro celular que entrar assume.
+**"The TV checks" mode** (chosen on the phone, under "Who checks the guess"): the operator does not see the sentence or the answer, so they can play too. They type what each player answered and the TV says whether it is right. A guess is right if it has more than half of the answer's important words, in any order; accents, case, punctuation and articles/prepositions don't count. "Pedro Cabral" matches "Pedro Álvares Cabral"; "Mar" does not match "Mar Morto"; a word that is not in the answer sinks the guess (you can't guess a list). The rule is in `shared/match.ts`. "Pass" counts as a wrong answer with no guess.
 
-## Estrutura
+Anyone who scans the QR code while a game is in progress only watches and does not see the answer. If the operator's phone drops, the TV shows a QR code in the corner and the first phone to join takes over.
 
-| Pasta | O quê |
+## Structure
+
+| Folder | What |
 |---|---|
-| `shared/` | Regras (`game.ts`, reducer puro), protocolo, pacotes, `GameHost` (operador, reconexão, comandos repetidos) e efeitos (`sfx.ts`). Roda na TV, no PC e nos testes. |
-| `phone/` | Página do controle (Vite + TypeScript, ~20 KB). A TV serve de dentro do pacote. |
-| `tv/` | App da TV (React Native 0.83 para Vega). `tv/websim` roda as mesmas telas no Chrome. |
-| `native/hostserver/` | Turbo Module C++: servidor HTTP + WebSocket dentro do app (porta 8090) e `GET /diag`. |
-| `devhost/` | Servidor de desenvolvimento: faz o papel da TV no PC, com o mesmo `GameHost`. |
-| `packs/` | Temas de perguntas em JSON ([formato](packs/README.md)). `packs/originais/` guarda os arquivos como vieram. |
-| `test/` | Testes em Node (`node --test`). |
-| `tools/` | Build e instalação na TV, geração de pacotes, sons e ícone. |
+| `shared/` | Rules (`game.ts`, a pure reducer), protocol, packs, `GameHost` (operator, reconnection, repeated commands) and sound effects (`sfx.ts`). Runs on the TV, on the PC and in the tests. |
+| `phone/` | Controller page (Vite + TypeScript, ~20 KB). The TV serves it from inside the package. |
+| `tv/` | TV app (React Native 0.83 for Vega). `tv/websim` runs the same screens in Chrome. |
+| `native/hostserver/` | C++ Turbo Module: HTTP + WebSocket server inside the app (port 8090) and `GET /diag`. |
+| `devhost/` | Development server: plays the TV's role on the PC, with the same `GameHost`. |
+| `packs/` | Question themes in JSON ([format](packs/README.md)). `packs/originais/` keeps the files as they came. |
+| `test/` | Node tests (`node --test`). |
+| `tools/` | Build and install on the TV, generation of packs, sounds and icon. |
 
-## Desenvolvimento no PC
+## Development on the PC
 
 ```bash
 npm install
-npm test              # regras, protocolo, pacotes, efeitos
+npm test              # rules, protocol, packs, sound effects
 npm run typecheck
 npm run phone:build   # phone/dist
-npm run dev           # devhost: http://<ip-do-pc>:8090/ (celular de verdade ou outra aba)
-npm run tv:sim        # telas da TV no Chrome: http://127.0.0.1:5174/ (precisa do devhost)
+npm run dev           # devhost: http://<pc-ip>:8090/ (a real phone or another tab)
+npm run tv:sim        # TV screens in Chrome: http://127.0.0.1:5174/ (needs the devhost)
 ```
 
-## Na TV
+## On the TV
 
-O código fica neste repositório no Windows. O contêiner Docker `ubuntu-dev` (Vega SDK) só compila.
+The code lives in this repository on Windows. The `ubuntu-dev` Docker container (Vega SDK) only builds.
 
 ```bash
-bash tools/tv.sh deploy       # sync + build + instala e reabre o app (mostra o /diag)
-bash tools/tv.sh build        # só compila (o módulo nativo só recompila se o código dele mudou)
+bash tools/tv.sh deploy       # sync + build + install and reopen the app (shows /diag)
+bash tools/tv.sh build        # build only (the native module only rebuilds if its code changed)
 bash tools/tv.sh install
-bash tools/tv.sh shot nome    # captura a tela da TV em tools/shots/
-bash tools/tv.sh diag         # log e estado do app: http://<ip-da-tv>:8090/diag
+bash tools/tv.sh shot name    # capture the TV screen into tools/shots/
+bash tools/tv.sh diag         # app log and state: http://<tv-ip>:8090/diag
 ```
 
-Testes longos e de robustez contra a TV (o PC faz o papel do celular). A memória do processo
-fica em `GET /status` e no cabeçalho do `/diag`:
+Long-running and robustness tests against the TV (the PC plays the phone's role). Process memory is reported at `GET /status` and in the `/diag` header:
 
 ```bash
-node tools/soak.mjs play  --host <ip-da-tv> --cmds 3000 --csv tools/shots/soak.csv  # partidas em laço
-node tools/soak.mjs play  --host <ip-da-tv> --cmds 1400 --pace 1500                 # ritmo de gente
-node tools/soak.mjs churn --host <ip-da-tv>   # 500 WS + 2000 GETs + rajada de 40 conexões
-node tools/soak.mjs stall --host <ip-da-tv>   # espectador que para de ler
-node tools/soak.mjs ghost --host <ip-da-tv>   # operador que some sem fechar
-node tools/soak.mjs bad   --host <ip-da-tv>   # mensagens malformadas
+node tools/soak.mjs play  --host <tv-ip> --cmds 3000 --csv tools/shots/soak.csv  # games in a loop
+node tools/soak.mjs play  --host <tv-ip> --cmds 1400 --pace 1500                 # human pace
+node tools/soak.mjs churn --host <tv-ip>   # 500 WS + 2000 GETs + a burst of 40 connections
+node tools/soak.mjs stall --host <tv-ip>   # spectator that stops reading
+node tools/soak.mjs ghost --host <tv-ip>   # operator that vanishes without closing
+node tools/soak.mjs bad   --host <tv-ip>   # malformed messages
 ```
 
-Depois de editar `packs/`, um `deploy` leva os temas novos para a TV (o `sync` gera
-`tv/src/packsIndex.ts` e recusa pacote com problema).
+After editing `packs/`, a `deploy` takes the new themes to the TV (`sync` generates `tv/src/packsIndex.ts` and rejects broken packs).
 
-## Coisas medidas que não estão na documentação
+## Measured behavior that isn't in the documentation
 
-- O app da TV (usuário `app_user`) **pode abrir porta** e aceitar conexões da rede local. O servidor
-  continua de pé com o app em segundo plano.
-- WebSocket TV ↔ celular: ida e volta com mediana de 4–5 ms. Do toque no celular até o estado novo
-  voltar, mediana de 35 ms, máximo de 90 ms em 144 comandos seguidos.
-- A pasta `tv/assets/` do projeto vira `/pkg/assets/` no aparelho (a página do celular fica em
-  `/pkg/assets/www`).
-- **Chamar o player de som prende o thread do JS.** Trocar o `src` de um `AudioPlayer` prendia
-  ~200 ms. Com efeitos em rajada, o sistema matou o app por "AppNotResponding" (pilha no
-  `libkepler_media_player`). Agora há um player por efeito, carregado uma vez (tocar = voltar ao
-  começo + `play()`, até 11 ms), um efeito por vez, com 350 ms de intervalo. Custo: +10 MB e +46
-  threads.
-- **Redesenhar a cada estado numa rajada também derruba** ("AppNotResponding" no JS do
-  react-native-kepler com ~40 comandos/s). A TV redesenha no máximo a cada 150 ms.
-- **Memória não cresce com o tempo de jogo.** O app abre com ~106 MB de RSS. Nas primeiras
-  centenas de jogadas sobe até ~187 MB (aquecimento do Hermes e dos players) e depois para.
-  - Em 36 min no ritmo de gente (1400 comandos, 38 partidas, 1277 efeitos), terminou em 170 MB.
-  - Threads (89–90) e arquivos abertos (71) ficaram constantes; o heap do JS voltou a 8 MB.
-  - Zero falhas, latência mediana de 27 ms.
-- **O player nativo recusa `http://` até no loopback** ("Invalid or insecure URI scheme" no log
-  `MEDIA_PLAYERV2`), e o `play()` fica pendurado sem erro no JS. A liberação é
-  `[network-traffic-policy.cleartext] allowed-domains` no manifest; o nome da seção só aparece nas
-  strings do `vpt`. Com ela, um efeito WAV toca entre 20 e 270 ms depois do pedido.
-- **Animação nativa em laço infinito custa caro:** cada ciclo abre e fecha um cliente de display
-  ("Display created/destroy" no log, 18 vezes em 12 s). As animações aqui são finitas.
-- `console.log` não sai em Release: o log do app vai para `GET /diag`.
+- The TV app (user `app_user`) **can open a port** and accept connections from the local network. The server stays up with the app in the background.
+- TV ↔ phone WebSocket: median round trip of 4–5 ms. From a tap on the phone until the new state comes back, median 35 ms, maximum 90 ms over 144 consecutive commands.
+- The project's `tv/assets/` folder becomes `/pkg/assets/` on the device (the phone page lives in `/pkg/assets/www`).
+- **Calling the sound player blocks the JS thread.** Changing an `AudioPlayer`'s `src` blocked for ~200 ms. With bursts of effects, the system killed the app with "AppNotResponding" (stack in `libkepler_media_player`). Now there is one player per effect, loaded once (play = seek to start + `play()`, up to 11 ms), one effect at a time, 350 ms apart. Cost: +10 MB and +46 threads.
+- **Re-rendering on every state during a burst also brings the app down** ("AppNotResponding" in react-native-kepler's JS at ~40 commands/s). The TV re-renders at most every 150 ms.
+- **Memory does not grow with play time.** The app starts at ~106 MB RSS. Over the first few hundred plays it climbs to ~187 MB (Hermes and player warm-up) and then stops.
+  - In 36 min at human pace (1400 commands, 38 games, 1277 effects), it ended at 170 MB.
+  - Threads (89–90) and open files (71) stayed constant; the JS heap went back to 8 MB.
+  - Zero failures, median latency of 27 ms.
+- **The native player refuses `http://` even on loopback** ("Invalid or insecure URI scheme" in the `MEDIA_PLAYERV2` log), and `play()` hangs with no error in JS. The fix is `[network-traffic-policy.cleartext] allowed-domains` in the manifest; the section name only shows up in the `vpt` strings. With it, a WAV effect plays 20 to 270 ms after the request.
+- **An infinitely looping native animation is expensive:** each cycle opens and closes a display client ("Display created/destroy" in the log, 18 times in 12 s). Animations here are finite.
+- `console.log` does not output in Release builds: the app log goes to `GET /diag`.
